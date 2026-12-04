@@ -37,7 +37,7 @@ export function Design() {
               <h3>Manbir Narang</h3>
               <div className="bar" />
               <p>
-                A real realtor website built by Nick.
+                A real realtor website built by Wutke Media.
                 <br />
                 Visit the live site to explore the project.
               </p>

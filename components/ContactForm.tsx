@@ -125,8 +125,8 @@ export function ContactForm() {
           Message sent.
         </h3>
         <p>
-          Thanks. Your note is on its way to Nick, and he&apos;ll reply to the
-          email you entered.
+          Thanks. Your note is on its way, and we&apos;ll reply to the email
+          you entered.
         </p>
         <button
           type="button"
@@ -287,7 +287,7 @@ export function ContactForm() {
         {status === "submitting" ? "Sending…" : "Send enquiry"}
       </button>
       <p className="form-note full">
-        Your message is emailed to Nick. You can also reach him at{" "}
+        Your message is emailed to Wutke Media. You can also reach the studio at{" "}
         <a href={studio.emailHref}>{studio.email}</a> or{" "}
         <a href={studio.phoneHref}>{studio.phoneDisplay}</a>.
       </p>

@@ -46,8 +46,8 @@ export const metadata: Metadata = {
   },
   description,
   applicationName: "Wutke Media",
-  authors: [{ name: "Nicholas Wutke", url: "https://zlist.ca/nicholaswutke/portfolio" }],
-  creator: "Nicholas Wutke",
+  authors: [{ name: "Wutke Media", url: "https://zlist.ca/nicholaswutke/portfolio" }],
+  creator: "Wutke Media",
   category: "design",
   alternates: { canonical: "/" },
   openGraph: {

@@ -581,6 +581,16 @@ h2 em {
   text-align: right;
 }
 
+.rate-pair {
+  display: flex;
+  gap: 22px;
+  justify-content: flex-end;
+}
+
+.rate-pair strong small {
+  max-width: 12ch;
+}
+
 .rate-row strong small {
   font-weight: 500;
   letter-spacing: 0.12em;
@@ -1086,6 +1096,8 @@ footer {
   .service-title { font-size: 30px; }
   .rate-feature { flex-direction: column; align-items: flex-start; }
   .rate-feature strong { font-size: 88px; }
+  .rate-floor { grid-template-columns: 1fr; gap: 10px; }
+  .rate-pair { justify-content: flex-start; text-align: left; }
   .gallery { display: flex; flex-direction: column; }
   .g1, .g2, .g3, .g4, .g5, .g6, .g7 { grid-column: auto; grid-row: auto; margin: 0; }
   .shot, .g1 .shot, .g2 .shot, .g3 .shot, .g4 .shot, .g5 .shot { height: 240px; }

@@ -10,7 +10,7 @@ export function Work() {
           <div>
             <p className="eyebrow">03 / Recent work</p>
             <h2 id="work-heading">
-              A little of what <em>I create.</em>
+              A little of what <em>we create.</em>
             </h2>
           </div>
           <ExternalLink className="text-link" href={studio.portfolioUrl}>

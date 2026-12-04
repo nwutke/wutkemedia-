@@ -24,19 +24,19 @@ export function Hero() {
             Explore services
           </a>
         </div>
-        <p className="hero-sign">Wutke Media&nbsp;&nbsp;/&nbsp;&nbsp;Nicholas Wutke</p>
+        <p className="hero-sign">Wutke Media&nbsp;&nbsp;·&nbsp;&nbsp;Vancouver Island</p>
       </div>
       <div className="hero-visual">
         <div className="hero-frame">
           <CoverImage
             src="/images/portfolio-7.jpg"
-            alt="Kitchen interior photographed by Nicholas Wutke"
+            alt="Kitchen interior photographed by Wutke Media"
             sizes="(max-width: 800px) 100vw, 48vw"
             priority
           />
           <p className="photo-note">
             <span>A different perspective.</span>
-            <span>Photography by Nick ↗</span>
+            <span>Photography by Wutke Media ↗</span>
           </p>
         </div>
       </div>

@@ -12,11 +12,6 @@ export function JsonLd() {
     image: `${siteUrl}/images/portfolio-7.jpg`,
     telephone: "+1-780-690-8201",
     email: studio.email,
-    founder: {
-      "@type": "Person",
-      name: studio.person,
-      url: studio.portfolioUrl,
-    },
     areaServed: {
       "@type": "AdministrativeArea",
       name: "Vancouver Island",
@@ -33,35 +28,35 @@ export function JsonLd() {
       itemListElement: [
         {
           "@type": "Offer",
-          name: "Listing Photo Package",
-          description: "Standard and drone photos",
-          price: String(realEstatePrices.package),
+          name: "Full Listing Package",
+          description: "Includes Photos, Drone Photos, Floor Plans and Video Tour.",
+          price: String(realEstatePrices.fullPackage),
           priceCurrency: "CAD",
         },
         {
           "@type": "Offer",
-          name: "Listing Photos",
-          description: "Drone not included",
-          price: String(realEstatePrices.listingPhotos),
+          name: "Photos only",
+          price: String(realEstatePrices.photosOnly),
           priceCurrency: "CAD",
         },
         {
           "@type": "Offer",
-          name: "Drone Photos",
-          price: String(realEstatePrices.drone),
-          priceCurrency: "CAD",
-        },
-        {
-          "@type": "Offer",
-          name: "Floor Plans",
-          price: String(realEstatePrices.floorPlans),
-          priceCurrency: "CAD",
-        },
-        {
-          "@type": "Offer",
-          name: "Digital Staging",
-          price: String(realEstatePrices.digitalStaging),
-          priceCurrency: "CAD",
+          name: "Floor Plan",
+          description: "$80 up to 2,000 sq ft, $100 over 2,000 sq ft",
+          priceSpecification: [
+            {
+              "@type": "PriceSpecification",
+              price: String(realEstatePrices.floorPlanUpTo),
+              priceCurrency: "CAD",
+              description: "Up to 2,000 sq ft",
+            },
+            {
+              "@type": "PriceSpecification",
+              price: String(realEstatePrices.floorPlanOver),
+              priceCurrency: "CAD",
+              description: "Over 2,000 sq ft",
+            },
+          ],
         },
         {
           "@type": "Offer",

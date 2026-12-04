@@ -96,7 +96,7 @@ export function validateContact(input: unknown): ContactValidation {
   }
 
   if (!message) {
-    fields.message = "Tell Nick a little about the project.";
+    fields.message = "Tell us a little about the project.";
   } else if (message.length > LIMITS.message) {
     fields.message = "That message is too long. Please shorten it.";
   }

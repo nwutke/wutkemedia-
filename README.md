@@ -1,6 +1,6 @@
 # Wutke Media
 
-Production site for Wutke Media, Nicholas Wutke’s creative studio on Vancouver Island, BC. Web design, graphic design, photography, video, social media, headshots, and real estate media.
+Production site for Wutke Media, a creative studio on Vancouver Island, BC. Web design, graphic design, photography, video, social media, headshots, and real estate media.
 
 The visual design follows the approved static mockup. Real estate prices, contact details, and portfolio photography are taken from that mockup. Web and graphic design samples stay as labelled placeholders until real projects are ready.
 
@@ -41,7 +41,7 @@ The real brush logo (black W, orange-red `#FF4422` M) is not available yet. The 
 
 ## Photography
 
-Gallery and hero photos are from Nicholas Wutke’s ZList portfolio. Source URLs for the files used on the site are in `content/image-sources.json`.
+Gallery and hero photos are from the Wutke Media ZList portfolio. Source URLs for the files used on the site are in `content/image-sources.json`.
 
 ## Fonts
 

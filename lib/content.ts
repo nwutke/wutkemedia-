@@ -1,6 +1,5 @@
 export const studio = {
   name: "Wutke Media",
-  person: "Nicholas Wutke",
   phoneDisplay: "780-690-8201",
   phoneHref: "tel:+17806908201",
   email: "nicholaswutke@gmail.com",
@@ -13,15 +12,14 @@ export const studio = {
 } as const;
 
 export const description =
-  "Wutke Media is Nicholas Wutke's creative studio on Vancouver Island, BC. Web design, graphic design, photography, video, social media, headshots, and real estate media.";
+  "Wutke Media is a creative studio on Vancouver Island, BC. Web design, graphic design, photography, video, social media, headshots, and real estate media.";
 
 export const realEstatePrices = {
-  package: 240,
-  listingPhotos: 200,
-  drone: 80,
-  floorPlans: 50,
-  digitalStaging: 60,
-  videoTourFrom: 200,
+  fullPackage: 600,
+  photosOnly: 260,
+  floorPlanUpTo: 80,
+  floorPlanOver: 100,
+  videoTourFrom: 300,
 } as const;
 
 export const PROJECT_TYPES = [
@@ -30,11 +28,9 @@ export const PROJECT_TYPES = [
   "Photo & video — contact for a quote",
   "Social media management — contact for a quote",
   "Headshots — contact for a quote",
-  `Real Estate: Photo Package — $${realEstatePrices.package}`,
-  `Real Estate: Listing Photos — $${realEstatePrices.listingPhotos}`,
-  `Real Estate: Drone Photos — $${realEstatePrices.drone}`,
-  `Real Estate: Floor Plans — $${realEstatePrices.floorPlans}`,
-  `Real Estate: Digital Staging — $${realEstatePrices.digitalStaging}`,
+  `Real Estate: Full Listing Package — $${realEstatePrices.fullPackage}`,
+  `Real Estate: Photos only — $${realEstatePrices.photosOnly}`,
+  `Real Estate: Floor Plan — $${realEstatePrices.floorPlanUpTo} up to 2,000 sq ft, $${realEstatePrices.floorPlanOver} over 2,000 sq ft`,
   `Real Estate: Video Tour — from $${realEstatePrices.videoTourFrom}`,
   "Something else / let's talk",
 ] as const;
@@ -80,7 +76,7 @@ export const services = [
   {
     number: "06 / SHOWCASE",
     lines: ["Real Estate Media"],
-    body: "Listing photos, drone imagery, floor plans, digital staging and video tours.",
+    body: "Photos, drone photos, floor plans and video tours for listings.",
     href: "#pricing",
     cta: "Explore media pricing",
   },
@@ -89,41 +85,41 @@ export const services = [
 export const gallery = [
   {
     src: "/images/portfolio-8.jpg",
-    alt: "Living room and fireplace from Nicholas Wutke's portfolio",
+    alt: "Living room and fireplace from the Wutke Media portfolio",
     caption: "Light & detail",
     index: "01",
     featured: true,
   },
   {
     src: "/images/portfolio-0.jpg",
-    alt: "Exterior of a home photographed by Nicholas Wutke",
+    alt: "Exterior of a home photographed by Wutke Media",
     caption: "Street-level perspective",
     index: "02",
     featured: false,
   },
   {
     src: "/images/portfolio-3.jpg",
-    alt: "Aerial property photo by Nicholas Wutke",
+    alt: "Aerial property photo by Wutke Media",
     caption: "A view from above",
     index: "03",
     featured: false,
   },
   {
     src: "/images/portfolio-7.jpg",
-    alt: "Kitchen interior from Nicholas Wutke's portfolio",
+    alt: "Kitchen interior from the Wutke Media portfolio",
     caption: "Interior photography",
     index: "04",
     featured: false,
   },
   {
     src: "/images/portfolio-9.jpg",
-    alt: "Bedroom photographed by Nicholas Wutke",
+    alt: "Bedroom photographed by Wutke Media",
     caption: "The quiet details",
     index: "05",
     featured: false,
   },
 ] as const;
 
-export const contactUnavailableMessage = `The contact form isn’t available right now. Email ${studio.email} or call ${studio.phoneDisplay} and Nick will get your message.`;
+export const contactUnavailableMessage = `The contact form isn’t available right now. Email ${studio.email} or call ${studio.phoneDisplay} and we’ll get your message.`;
 
-export const contactSendFailedMessage = `We couldn’t send that just now. Email ${studio.email} or call ${studio.phoneDisplay} and Nick will get your message.`;
+export const contactSendFailedMessage = `We couldn’t send that just now. Email ${studio.email} or call ${studio.phoneDisplay}.`;

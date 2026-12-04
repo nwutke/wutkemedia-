@@ -14,7 +14,7 @@ export function Contact() {
           </h2>
           <p>
             A new website, a fresh look, photos or a bigger creative idea? Tell
-            Nick what you have in mind.
+            us what you have in mind.
           </p>
           <div className="contact-details">
             <a href={studio.phoneHref}>{studio.phoneDisplay} ↗</a>

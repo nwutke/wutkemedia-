@@ -1,14 +1,7 @@
 import { realEstatePrices } from "@/lib/content";
 
 const rows = [
-  {
-    name: "Listing Photos",
-    detail: "Drone not included",
-    price: realEstatePrices.listingPhotos,
-  },
-  { name: "Drone Photos", price: realEstatePrices.drone },
-  { name: "Floor Plans", price: realEstatePrices.floorPlans },
-  { name: "Digital Staging", price: realEstatePrices.digitalStaging },
+  { name: "Photos only", price: realEstatePrices.photosOnly },
 ] as const;
 
 export function Pricing() {
@@ -33,22 +26,30 @@ export function Pricing() {
         <div className="rate-card" aria-label="Real estate media prices">
           <div className="rate-feature">
             <div>
-              <h3>Listing Photo Package</h3>
-              <p>Standard and drone photos</p>
+              <h3>Full Listing Package</h3>
+              <p>Includes Photos, Drone Photos, Floor Plans and Video Tour.</p>
             </div>
-            <strong>${realEstatePrices.package}</strong>
+            <strong>${realEstatePrices.fullPackage}</strong>
           </div>
           {rows.map((row) => (
             <div className="rate-row" key={row.name}>
-              <span className="rate-name">
-                <span>
-                  {row.name}
-                  {"detail" in row ? <small>{row.detail}</small> : null}
-                </span>
-              </span>
+              <span className="rate-name">{row.name}</span>
               <strong>${row.price}</strong>
             </div>
           ))}
+          <div className="rate-row rate-floor">
+            <span className="rate-name">Floor Plan</span>
+            <div className="rate-pair">
+              <strong>
+                ${realEstatePrices.floorPlanUpTo}
+                <small>up to 2,000 sq ft</small>
+              </strong>
+              <strong>
+                ${realEstatePrices.floorPlanOver}
+                <small>over 2,000 sq ft</small>
+              </strong>
+            </div>
+          </div>
           <div className="rate-row">
             <span className="rate-name">Video Tour</span>
             <strong>

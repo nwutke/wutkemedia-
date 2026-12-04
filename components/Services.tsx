@@ -6,7 +6,7 @@ export function Services() {
     <section className="band services" id="services" aria-labelledby="services-heading">
       <div className="wrap services-layout reveal">
         <div className="services-intro">
-          <p className="eyebrow">01 / What I do</p>
+          <p className="eyebrow">01 / What we do</p>
           <h2 id="services-heading">
             Your ideas. Your brand.
             <br />
