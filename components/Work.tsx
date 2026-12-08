@@ -1,34 +1,45 @@
 import { CoverImage } from "@/components/CoverImage";
 import { ExternalLink } from "@/components/ExternalLink";
+import { Reveal } from "@/components/Reveal";
 import { gallery, studio } from "@/lib/content";
 
 export function Work() {
+  const [featured, ...rest] = gallery;
+
   return (
-    <section className="band work" id="work" aria-labelledby="work-heading">
+    <section className="section work" id="work" aria-labelledby="work-heading">
       <div className="wrap">
-        <div className="section-top reveal">
-          <div>
+        <Reveal>
+          <div className="section-intro">
             <p className="eyebrow">03 / Recent work</p>
-            <h2 id="work-heading">
-              A little of what <em>we create.</em>
-            </h2>
+            <h2 id="work-heading">A little of what we create.</h2>
+            <ExternalLink className="text-link" href={studio.portfolioUrl}>
+              View the photography portfolio ↗
+            </ExternalLink>
           </div>
-          <ExternalLink className="text-link" href={studio.portfolioUrl}>
-            View the photography portfolio ↗
-          </ExternalLink>
-        </div>
-        <div className="gallery reveal">
-          {gallery.map((item, index) => (
-            <figure key={item.index} className={`g${index + 1}`}>
+        </Reveal>
+        {featured ? (
+          <figure className="feature-shot">
+            <div className="shot shot-feature">
+              <CoverImage
+                src={featured.src}
+                alt={featured.alt}
+                sizes="100vw"
+              />
+            </div>
+            <figcaption>
+              {featured.caption} <span>{featured.index}</span>
+            </figcaption>
+          </figure>
+        ) : null}
+        <div className="gallery">
+          {rest.map((item) => (
+            <figure key={item.index}>
               <div className="shot">
                 <CoverImage
                   src={item.src}
                   alt={item.alt}
-                  sizes={
-                    item.featured
-                      ? "(max-width: 800px) 100vw, 46vw"
-                      : "(max-width: 800px) 100vw, 26vw"
-                  }
+                  sizes="(max-width: 800px) 100vw, 50vw"
                 />
               </div>
               <figcaption>
@@ -36,7 +47,7 @@ export function Work() {
               </figcaption>
             </figure>
           ))}
-          <figure className="work-placeholder g6">
+          <figure className="work-placeholder">
             <div className="placeholder-art">
               <span>WEB / 01</span>
               <strong>
@@ -50,7 +61,7 @@ export function Work() {
               Web design <span>Coming to this gallery</span>
             </figcaption>
           </figure>
-          <figure className="work-placeholder g7">
+          <figure className="work-placeholder">
             <div className="placeholder-art graphic">
               <span>DESIGN / 02</span>
               <strong>

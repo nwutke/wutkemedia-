@@ -5,26 +5,14 @@ const items = [
   "Built around your brand",
 ];
 
-function Group({ hidden = false }: { hidden?: boolean }) {
-  return (
-    <div className="marquee-group" aria-hidden={hidden ? true : undefined}>
-      {items.map((item) => (
-        <span key={item}>
-          {item}
-          <i aria-hidden="true" />
-        </span>
-      ))}
-    </div>
-  );
-}
-
 export function Ribbon() {
   return (
-    <div className="marquee">
-      <div className="marquee-track">
-        <Group />
-        <Group hidden />
-      </div>
+    <div className="ribbon">
+      <ul>
+        {items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
     </div>
   );
 }
