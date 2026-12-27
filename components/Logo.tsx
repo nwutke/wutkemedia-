@@ -9,9 +9,10 @@ type LogoProps = {
  * Temporary Wutke Media lockup.
  *
  * The final logo is a brush-style black W and orange-red (#FF4422) M.
- * It is not available yet. To swap it in, replace `public/logo.svg`.
- * Keep a similar aspect ratio, or change the rendered size in
- * `.brandmark` in `app/globals.css`.
+ * It is not available yet. The temporary mark uses a light W so it
+ * stays readable on the dark studio canvas. To swap it in, replace
+ * `public/logo.svg`. Keep a similar aspect ratio, or change the
+ * rendered size in `.brandmark` in `app/globals.css`.
  *
  * Also update the favicon when the final mark arrives:
  * `app/icon.svg`, `app/favicon.ico`, and `app/apple-icon.png`.
