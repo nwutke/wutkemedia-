@@ -1,19 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { description } from "@/lib/content";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
-const inter = localFont({
-  src: [
-    { path: "../fonts/Inter-Regular.woff2", weight: "400", style: "normal" },
-    { path: "../fonts/Inter-Medium.woff2", weight: "500", style: "normal" },
-    { path: "../fonts/Inter-SemiBold.woff2", weight: "600", style: "normal" },
-    { path: "../fonts/Inter-Bold.woff2", weight: "700", style: "normal" },
-  ],
-  variable: "--font-inter",
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
   display: "swap",
 });
 
@@ -57,16 +61,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f5f5f7",
+  themeColor: "#F6F3EE",
   colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="en-CA"
-      className={inter.variable}
-    >
+    <html lang="en-CA" className={`${cormorant.variable} ${jakarta.variable}`}>
       <body>
         <script
           dangerouslySetInnerHTML={{

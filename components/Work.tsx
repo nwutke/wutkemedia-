@@ -10,11 +10,13 @@ export function Work() {
     <section className="section work" id="work" aria-labelledby="work-heading">
       <div className="wrap">
         <Reveal>
-          <div className="section-intro">
-            <p className="eyebrow">03 / Recent work</p>
-            <h2 id="work-heading">A little of what we create.</h2>
+          <div className="section-intro section-intro-split">
+            <div>
+              <p className="eyebrow">03 / Recent work</p>
+              <h2 id="work-heading">A little of what we create.</h2>
+            </div>
             <ExternalLink className="text-link" href={studio.portfolioUrl}>
-              View the photography portfolio ↗
+              View the photography portfolio
             </ExternalLink>
           </div>
         </Reveal>
@@ -33,8 +35,11 @@ export function Work() {
           </figure>
         ) : null}
         <div className="gallery">
-          {rest.map((item) => (
-            <figure key={item.index}>
+          {rest.map((item, index) => (
+            <figure
+              key={item.index}
+              className={index % 2 === 1 ? "gallery-offset" : undefined}
+            >
               <div className="shot">
                 <CoverImage
                   src={item.src}
@@ -61,7 +66,7 @@ export function Work() {
               Web design <span>Coming to this gallery</span>
             </figcaption>
           </figure>
-          <figure className="work-placeholder">
+          <figure className="work-placeholder gallery-offset">
             <div className="placeholder-art graphic">
               <span>DESIGN / 02</span>
               <strong>

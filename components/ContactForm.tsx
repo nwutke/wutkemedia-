@@ -235,7 +235,7 @@ export function ContactForm() {
       </div>
 
       <div className="field full">
-        <label htmlFor="projectType">What can I help with?</label>
+        <label htmlFor="projectType">What can we help with?</label>
         <select
           id="projectType"
           name="projectType"
@@ -264,7 +264,7 @@ export function ContactForm() {
         <textarea
           id="message"
           name="message"
-          placeholder="Tell me about your business, project and preferred timing…"
+          placeholder="Tell us about your business, project and preferred timing…"
           maxLength={5000}
           required
           value={values.message}

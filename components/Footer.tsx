@@ -13,7 +13,7 @@ export function Footer() {
         <div className="footer-links">
           <a href="#pricing">Pricing</a>
           <ExternalLink href={studio.portfolioUrl}>Portfolio</ExternalLink>
-          <a href="#contact">Contact ↗</a>
+          <a href="#contact">Contact</a>
         </div>
       </div>
     </footer>

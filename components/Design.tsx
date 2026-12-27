@@ -28,11 +28,11 @@ export function Design() {
         <div className="site-card">
           <div className="site-browser">
             <div className="browser-top">
-              <span aria-hidden="true">● ● ●</span>
-              <span>{studio.exampleSiteHost} ↗</span>
+              <span>Website project</span>
+              <span>{studio.exampleSiteHost}</span>
             </div>
             <div className="site-inside">
-              <small>WEBSITE PROJECT</small>
+              <small>Live example</small>
               <h3>Manbir Narang</h3>
               <div className="bar" />
               <p>
@@ -44,7 +44,7 @@ export function Design() {
           </div>
           <div className="site-caption">
             <span>WEB DESIGN / REAL ESTATE</span>
-            <ExternalLink href={studio.exampleSiteUrl}>View live site ↗</ExternalLink>
+            <ExternalLink href={studio.exampleSiteUrl}>View live site</ExternalLink>
           </div>
           <p className="concept">
             Project title card — not a screenshot of the live site.
