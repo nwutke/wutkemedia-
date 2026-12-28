@@ -15,7 +15,8 @@ export async function GET(request: Request) {
       { configured: true, predictions },
       { headers: { "Cache-Control": "no-store" } },
     );
-  } catch {
+  } catch (err) {
+    console.error("Places autocomplete error:", err instanceof Error ? err.message : err);
     return Response.json(
       { configured: true, predictions: [] },
       { headers: { "Cache-Control": "no-store" } },

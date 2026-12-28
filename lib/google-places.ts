@@ -54,7 +54,7 @@ export async function autocompletePlaces(query: string): Promise<PlacePrediction
     body: JSON.stringify({
       input: query,
       includedRegionCodes: ["ca"],
-      includedPrimaryTypes: ["street_address", "premise", "subpremise"],
+      includedPrimaryTypes: ["street_address", "premise", "subpremise", "route"],
       locationBias: {
         circle: {
           center: { latitude: 49.2339, longitude: -124.8055 },
@@ -64,6 +64,18 @@ export async function autocompletePlaces(query: string): Promise<PlacePrediction
     }),
     signal: AbortSignal.timeout(8000),
   });
+
+  if (!modern.ok) {
+    const detail = await modern.text();
+    let message = detail.slice(0, 300);
+    try {
+      const parsed = JSON.parse(detail) as { error?: { message?: string; status?: string } };
+      message = parsed.error?.message || parsed.error?.status || message;
+    } catch {
+      // Keep the raw response text when Google does not return JSON.
+    }
+    console.error("Places autocomplete (New) failed", modern.status, message);
+  }
 
   if (modern.ok) {
     const payload = (await modern.json()) as {
@@ -102,6 +114,7 @@ export async function autocompletePlaces(query: string): Promise<PlacePrediction
   const legacy = await fetch(legacyUrl, { signal: AbortSignal.timeout(8000) });
   const payload = (await legacy.json()) as {
     status?: string;
+    error_message?: string;
     predictions?: {
       place_id?: string;
       description?: string;
@@ -110,6 +123,11 @@ export async function autocompletePlaces(query: string): Promise<PlacePrediction
   };
 
   if (!legacy.ok || (payload.status && payload.status !== "OK" && payload.status !== "ZERO_RESULTS")) {
+    console.error(
+      "Places autocomplete (legacy) failed",
+      payload.status ?? legacy.status,
+      payload.error_message ?? "",
+    );
     throw new Error("Address suggestions are unavailable.");
   }
 
