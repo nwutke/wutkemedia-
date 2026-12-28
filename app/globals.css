@@ -869,6 +869,11 @@ footer {
   border-top: 1px solid var(--line);
 }
 
+.book-form fieldset:first-of-type .book-note {
+  margin: 4px 0 8px;
+  font-size: 13px;
+}
+
 .book-form legend,
 .admin-card h2 {
   padding: 0;
@@ -877,7 +882,6 @@ footer {
   letter-spacing: -0.03em;
 }
 
-.choice-grid,
 .book-fields {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -893,24 +897,63 @@ footer {
   cursor: pointer;
 }
 
+.service-picker {
+  display: grid;
+  gap: 8px;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
 .choice {
   display: grid;
-  gap: 4px;
-  padding: 16px;
+  gap: 2px;
+  min-height: 64px;
+  padding: 10px 12px;
   text-align: left;
+}
+
+.choice-feature {
+  min-height: 0;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 12px;
+}
+
+.choice-feature .choice-name { grid-column: 1; }
+.choice-feature .choice-price {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+}
+.choice-feature .choice-detail {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
 }
 
 .choice input { position: absolute; opacity: 0; pointer-events: none; }
 .choice-name {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
+  font-size: 14px;
   font-weight: 600;
+  line-height: 1.25;
 }
 .choice-check { font-weight: 600; }
-.choice-detail { color: var(--slate); font-size: 14px; }
+.choice-detail { color: var(--slate); font-size: 13px; }
 .choice.is-on .choice-detail { color: #d5d8de; }
-.choice-price { font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.choice-price {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
 .choice.is-on,
 .pill.is-on,
 .day.is-on {
@@ -1006,7 +1049,6 @@ footer {
 
 @media (max-width: 900px) {
   .book-layout,
-  .choice-grid,
   .book-fields { grid-template-columns: 1fr; }
   .book-summary { position: static; }
 }

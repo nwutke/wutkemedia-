@@ -16,6 +16,18 @@ import {
 
 const weekdayLabels = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
+const serviceOrder = [
+  "photos-only",
+  "video-tour",
+  "floor-plan-under-2000",
+  "floor-plan-over-2000",
+] as const;
+
+const shortServiceNames: Record<string, string> = {
+  "floor-plan-under-2000": "Floor Plan (≤ 2,000 sqft)",
+  "floor-plan-over-2000": "Floor Plan (> 2,000 sqft)",
+};
+
 function downloadIcs(ics: string) {
   const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
   const url = URL.createObjectURL(blob);
@@ -294,32 +306,62 @@ export function BookingScheduler() {
         <fieldset>
           <legend>Services</legend>
           <p className="book-note">Select one or more services.</p>
-          <div className="choice-grid">
-            {bookingPackages.map((item) => {
-              const selected = packageIds.includes(item.id);
-              return (
-                <label key={item.id} className={selected ? "choice is-on" : "choice"}>
-                  <input
-                    type="checkbox"
-                    name="services"
-                    value={item.id}
-                    checked={selected}
-                    onChange={() =>
-                      setPackageIds((current) => togglePackageSelection(current, item.id))
-                    }
-                  />
-                  <span className="choice-name">
-                    {item.name}
-                    {selected ? <span className="choice-check" aria-hidden="true">✓</span> : null}
-                  </span>
-                  <span className="choice-detail">{item.detail}</span>
-                  <span className="choice-price">
-                    {item.startingAt ? "Starting at " : ""}
-                    {formatCad(item.priceCents)}
-                  </span>
-                </label>
-              );
-            })}
+          <div className="service-picker">
+            {bookingPackages
+              .filter((item) => item.id === "full-listing")
+              .map((item) => {
+                const selected = packageIds.includes(item.id);
+                return (
+                  <label
+                    key={item.id}
+                    className={selected ? "choice choice-feature is-on" : "choice choice-feature"}
+                  >
+                    <input
+                      type="checkbox"
+                      name="services"
+                      value={item.id}
+                      checked={selected}
+                      onChange={() =>
+                        setPackageIds((current) => togglePackageSelection(current, item.id))
+                      }
+                    />
+                    <span className="choice-name">
+                      {item.name}
+                      {selected ? <span className="choice-check" aria-hidden="true">✓</span> : null}
+                    </span>
+                    <span className="choice-detail">Photos, Drone, Floor Plan & Video</span>
+                    <span className="choice-price">{formatCad(item.priceCents)}</span>
+                  </label>
+                );
+              })}
+            <div className="service-grid">
+              {serviceOrder.map((id) => {
+                const item = bookingPackages.find((entry) => entry.id === id);
+                if (!item) return null;
+                const selected = packageIds.includes(item.id);
+                return (
+                  <label key={item.id} className={selected ? "choice is-on" : "choice"}>
+                    <input
+                      type="checkbox"
+                      name="services"
+                      value={item.id}
+                      checked={selected}
+                      onChange={() =>
+                        setPackageIds((current) => togglePackageSelection(current, item.id))
+                      }
+                    />
+                    <span className="choice-name">
+                      {shortServiceNames[item.id] ?? item.name}
+                      {selected ? <span className="choice-check" aria-hidden="true">✓</span> : null}
+                    </span>
+                    <span className="choice-price">
+                      {item.startingAt ? "From " : ""}
+                      {formatCad(item.priceCents)}
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
           </div>
         </fieldset>
 
