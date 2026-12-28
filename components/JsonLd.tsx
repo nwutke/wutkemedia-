@@ -9,7 +9,7 @@ export function JsonLd() {
     name: studio.name,
     description,
     url: siteUrl,
-    image: `${siteUrl}/images/portfolio-7.jpg`,
+    image: `${siteUrl}/images/wood-kitchen.jpg`,
     telephone: "+1-780-690-8201",
     email: studio.email,
     areaServed: [

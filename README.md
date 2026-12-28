@@ -41,7 +41,7 @@ The real brush logo (black W, orange-red `#FF4422` M) is not available yet. The 
 
 ## Photography
 
-Gallery and hero photos are from the Wutke Media ZList portfolio. Source URLs for the files used on the site are in `content/image-sources.json`.
+Gallery and hero photos are the studio photographs in `public/images/`. The fireplace image is the retained ZList portfolio file. Source notes are in `content/image-sources.json`.
 
 ## Fonts
 

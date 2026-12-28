@@ -30,16 +30,16 @@ export function Hero() {
         <figure className="hero-strip">
           <div className="hero-strip-main">
             <CoverImage
-              src="/images/portfolio-7.jpg"
-              alt="Kitchen interior from the Wutke Media portfolio"
+              src="/images/wood-kitchen.jpg"
+              alt="Wood kitchen with a granite island and garden window"
               sizes="(max-width: 800px) 100vw, 68vw"
               priority
             />
           </div>
           <div className="hero-strip-side">
             <CoverImage
-              src="/images/portfolio-8.jpg"
-              alt="Living room and fireplace from the Wutke Media portfolio"
+              src="/images/modern-condo-tower.jpg"
+              alt="Modern condo tower photographed from street level"
               sizes="(max-width: 800px) 100vw, 32vw"
               priority
             />

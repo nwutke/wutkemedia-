@@ -326,8 +326,8 @@ h3 {
 
 .bento {
   display: grid;
-  grid-template-columns: 1.35fr 0.85fr 0.9fr;
-  grid-template-rows: 280px 280px 240px;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: 168px;
   gap: 10px;
 }
 
@@ -343,11 +343,18 @@ h3 {
   min-height: 220px;
 }
 
-.bento-feature { grid-column: 1 / 3; grid-row: 1 / 3; }
-.bento-tall { grid-column: 3; grid-row: 1 / 3; }
-.bento-square { grid-column: 1; grid-row: 3; }
-.bento-wide { grid-column: 2; grid-row: 3; }
-.bento-banner { grid-column: 3; grid-row: 3; }
+.bento-feature { grid-column: span 8; grid-row: span 3; }
+.bento-tower { grid-column: span 4; grid-row: span 3; }
+.bento-third { grid-column: span 4; grid-row: span 2; }
+.bento-half { grid-column: span 6; grid-row: span 2; }
+
+.bento-tower .bento-photo img {
+  object-position: center center;
+}
+
+.hero-strip-side img {
+  object-position: center top;
+}
 
 .site-note {
   margin-top: 48px;
@@ -666,24 +673,26 @@ footer {
 
   .hero { padding: 48px 0 28px; }
   .hero-actions { justify-content: flex-start; }
-  .hero-strip-main,
-  .hero-strip-side { height: 42vh; min-height: 240px; }
+  .hero-strip-main { height: 42vh; min-height: 240px; }
+  .hero-strip-side { height: 68vh; min-height: 420px; }
   .hero-strip figcaption { grid-column: auto; }
 
   .bento {
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: none;
+    grid-auto-rows: auto;
   }
 
   .bento-feature,
-  .bento-tall,
-  .bento-banner { grid-column: 1 / -1; grid-row: auto; }
-  .bento-square,
-  .bento-wide { grid-column: auto; grid-row: auto; }
-  .bento-photo { height: 240px; }
-  .bento-feature .bento-photo,
-  .bento-tall .bento-photo,
-  .bento-banner .bento-photo { height: 280px; }
+  .bento-tower { grid-column: 1 / -1; grid-row: auto; }
+  .bento-third,
+  .bento-half { grid-column: span 1; grid-row: auto; }
+  .bento-photo {
+    flex: none;
+    height: 240px;
+    min-height: 240px;
+  }
+  .bento-feature .bento-photo { height: 280px; min-height: 280px; }
+  .bento-tower .bento-photo { height: 520px; min-height: 520px; }
 
   .rate-feature { min-height: 0; }
   .section-head-split {
@@ -759,10 +768,12 @@ footer {
   .rate-cards,
   .bento { grid-template-columns: 1fr; }
   .discipline-card { min-height: 0; padding: 26px 22px; }
+  .bento { grid-template-columns: 1fr; }
+  .bento-third,
+  .bento-half { grid-column: 1 / -1; }
   .bento-photo,
-  .bento-feature .bento-photo,
-  .bento-tall .bento-photo,
-  .bento-banner .bento-photo { height: 240px; }
+  .bento-feature .bento-photo { height: 240px; min-height: 240px; }
+  .bento-tower .bento-photo { height: 460px; min-height: 460px; }
   .rate-feature { padding: 28px 22px; }
   .rate-card { min-height: 0; }
   form { grid-template-columns: 1fr; padding: 22px; }
