@@ -52,4 +52,4 @@ Gallery and hero photos are the studio photographs in `public/images/`. The fire
 
 ## Fonts
 
-Headlines, navigation, body copy, and pricing use Manrope. Section numbers, kickers, and metadata use IBM Plex Mono. Both are loaded with `next/font/google`, which downloads and self-hosts the files at build time. The earlier Inter and Syncopate files remain in `fonts/` from the original mockup. See `fonts/NOTICE.txt`.
+Headlines, navigation, body copy, labels, buttons, and pricing use Plus Jakarta Sans, loaded with `next/font/google`. Prices use tabular numbers. The earlier Inter and Syncopate files remain in `fonts/` from the original mockup. See `fonts/NOTICE.txt`.

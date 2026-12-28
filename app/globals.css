@@ -7,7 +7,6 @@
   --line: #e4e7ec;
   --danger: #b42318;
   --sans: var(--font-sans), "Avenir Next", "Segoe UI", sans-serif;
-  --mono: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
   --header: 76px;
   --shell: min(1240px, calc(100% - 64px));
 }
@@ -89,9 +88,9 @@ header {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
 .brandmark {
@@ -125,10 +124,9 @@ header {
   border: 1px solid var(--ink);
   background: var(--ink);
   color: var(--white);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   cursor: pointer;
 }
 
@@ -165,11 +163,10 @@ header {
 .index {
   margin: 0 0 14px;
   color: var(--slate);
-  font-family: var(--mono);
-  font-size: 11px;
+  font-family: var(--sans);
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 
 h1, h2, h3 {
@@ -263,10 +260,10 @@ h3 {
   gap: 12px;
   margin-top: 4px;
   color: var(--slate);
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
 }
 
 .section {
@@ -391,6 +388,7 @@ h3 {
   font-weight: 700;
   letter-spacing: -0.07em;
   line-height: 0.88;
+  font-variant-numeric: tabular-nums;
 }
 
 .rate-feature > p:not(.kicker):not(.rate-price) {
@@ -425,6 +423,7 @@ h3 {
   font-weight: 700;
   letter-spacing: -0.05em;
   line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 .rate-card .button { width: fit-content; }
@@ -506,11 +505,10 @@ form {
 label {
   display: block;
   color: var(--slate);
-  font-family: var(--mono);
-  font-size: 11px;
+  font-family: var(--sans);
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 input, select, textarea {
@@ -621,10 +619,10 @@ footer {
 .footer p {
   margin: 0;
   color: var(--slate);
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
 }
 
 .footer-links {
@@ -733,10 +731,9 @@ footer {
     min-height: 44px;
     cursor: pointer;
     list-style: none;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
   }
 
   .nav-menu summary::-webkit-details-marker { display: none; }
@@ -861,7 +858,7 @@ footer {
 .choice input { position: absolute; opacity: 0; pointer-events: none; }
 .choice-name { font-weight: 600; }
 .choice-detail { color: var(--slate); font-size: 14px; }
-.choice-price { font-weight: 700; letter-spacing: -0.03em; }
+.choice-price { font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .choice.is-on,
 .pill.is-on,
 .day.is-on {
@@ -919,7 +916,7 @@ footer {
   border-bottom: 1px solid var(--line);
 }
 .price-summary dt { color: var(--slate); }
-.price-summary dd { margin: 0; font-weight: 700; }
+.price-summary dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
 .price-total { border-bottom: 0; font-size: 22px; }
 
 .admin-stack { display: grid; gap: 18px; }
@@ -945,8 +942,10 @@ footer {
   overflow-wrap: anywhere;
   padding: 12px;
   background: var(--mist);
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
 }
 
 .book-form .button,
