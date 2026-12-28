@@ -13,7 +13,6 @@ import {
   type AvailabilityResponse,
   type BookingPackageId,
 } from "@/lib/booking";
-import { loadGooglePlaces, readPlaceAddress } from "@/lib/google-places";
 
 const weekdayLabels = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -43,8 +42,13 @@ export function BookingScheduler() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
-  const addressRef = useRef<HTMLInputElement>(null);
   const [notes, setNotes] = useState("");
+  const [predictions, setPredictions] = useState<
+    { placeId: string; description: string; mainText: string; secondaryText: string }[]
+  >([]);
+  const [activePrediction, setActivePrediction] = useState(-1);
+  const [placesReady, setPlacesReady] = useState(false);
+  const skipAddressLookup = useRef(false);
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState("");
   const [confirmation, setConfirmation] = useState<{
@@ -111,47 +115,76 @@ export function BookingScheduler() {
   }, [availability]);
 
   useEffect(() => {
-    const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY?.trim();
-    const input = addressRef.current;
-    if (!apiKey || !input) return;
+    if (skipAddressLookup.current) {
+      skipAddressLookup.current = false;
+      return;
+    }
+    if (!placesReady || address.trim().length < 3) return;
 
-    let cancelled = false;
-    loadGooglePlaces(apiKey)
-      .then((maps) => {
-        if (cancelled) return;
-        const center = new maps.LatLng(49.2339, -124.8055);
-        const bounds = new maps.Circle({ center, radius: 180000 }).getBounds();
-        const autocomplete = new maps.places.Autocomplete(input, {
-          bounds,
-          componentRestrictions: { country: "ca" },
-          fields: ["address_components", "formatted_address"],
-          types: ["address"],
+    const handle = window.setTimeout(() => {
+      fetch(`/api/places/autocomplete?q=${encodeURIComponent(address.trim())}`)
+        .then(async (response) => {
+          const payload = (await response.json()) as {
+            configured?: boolean;
+            predictions?: typeof predictions;
+          };
+          setPlacesReady(Boolean(payload.configured));
+          setPredictions(payload.predictions ?? []);
+          setActivePrediction(-1);
+        })
+        .catch(() => {
+          setPredictions([]);
         });
-        autocomplete.addListener("place_changed", () => {
-          const place = readPlaceAddress(autocomplete.getPlace());
-          if (place.address) setAddress(place.address);
-          if (!place.city) return;
-          const preset = BOOKING_CITIES.find(
-            (item) =>
-              item !== "Other" && item.toLowerCase() === place.city.toLowerCase(),
-          );
-          if (preset) {
-            setCity(preset);
-            setOtherCity("");
-          } else {
-            setCity("Other");
-            setOtherCity(place.city);
-          }
-        });
+    }, 250);
+
+    return () => window.clearTimeout(handle);
+  }, [address, placesReady]);
+
+  useEffect(() => {
+    fetch("/api/places/autocomplete?q=")
+      .then(async (response) => {
+        const payload = (await response.json()) as { configured?: boolean };
+        setPlacesReady(Boolean(payload.configured));
       })
-      .catch(() => {
-        // Keep the plain address field if Places cannot load.
-      });
-
-    return () => {
-      cancelled = true;
-    };
+      .catch(() => setPlacesReady(false));
   }, []);
+
+  function applyCity(cityName: string) {
+    const preset = BOOKING_CITIES.find(
+      (item) => item !== "Other" && item.toLowerCase() === cityName.toLowerCase(),
+    );
+    if (preset) {
+      setCity(preset);
+      setOtherCity("");
+      return;
+    }
+    if (cityName) {
+      setCity("Other");
+      setOtherCity(cityName);
+    }
+  }
+
+  async function choosePrediction(placeId: string) {
+    setPredictions([]);
+    setActivePrediction(-1);
+    try {
+      const response = await fetch(
+        `/api/places/details?placeId=${encodeURIComponent(placeId)}`,
+      );
+      const payload = (await response.json()) as {
+        streetAddress?: string;
+        city?: string;
+      };
+      if (!response.ok) return;
+      if (payload.streetAddress) {
+        skipAddressLookup.current = true;
+        setAddress(payload.streetAddress);
+      }
+      if (payload.city) applyCity(payload.city);
+    } catch {
+      // Leave the typed address in place if details cannot be loaded.
+    }
+  }
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -387,15 +420,62 @@ export function BookingScheduler() {
               Phone
               <input value={phone} onChange={(event) => setPhone(event.target.value)} required />
             </label>
-            <label className="field">
+            <label className="field address-field">
               Property address
               <input
-                ref={addressRef}
                 value={address}
-                onChange={(event) => setAddress(event.target.value)}
-                autoComplete="street-address"
+                onChange={(event) => {
+                  setAddress(event.target.value);
+                  if (event.target.value.trim().length < 3) {
+                    setPredictions([]);
+                    setActivePrediction(-1);
+                  }
+                }}
+                onKeyDown={(event) => {
+                  if (!predictions.length) return;
+                  if (event.key === "ArrowDown") {
+                    event.preventDefault();
+                    setActivePrediction((current) =>
+                      current + 1 >= predictions.length ? 0 : current + 1,
+                    );
+                  } else if (event.key === "ArrowUp") {
+                    event.preventDefault();
+                    setActivePrediction((current) =>
+                      current <= 0 ? predictions.length - 1 : current - 1,
+                    );
+                  } else if (event.key === "Enter" && activePrediction >= 0) {
+                    event.preventDefault();
+                    void choosePrediction(predictions[activePrediction].placeId);
+                  } else if (event.key === "Escape") {
+                    setPredictions([]);
+                    setActivePrediction(-1);
+                  }
+                }}
+                autoComplete="off"
+                role="combobox"
+                aria-expanded={predictions.length > 0}
+                aria-controls="address-suggestions"
                 required
               />
+              {predictions.length > 0 ? (
+                <ul className="address-suggestions" id="address-suggestions" role="listbox">
+                  {predictions.map((prediction, index) => (
+                    <li key={prediction.placeId}>
+                      <button
+                        type="button"
+                        role="option"
+                        aria-selected={index === activePrediction}
+                        className={index === activePrediction ? "is-active" : ""}
+                        onMouseDown={(event) => event.preventDefault()}
+                        onClick={() => void choosePrediction(prediction.placeId)}
+                      >
+                        <strong>{prediction.mainText}</strong>
+                        {prediction.secondaryText ? <span>{prediction.secondaryText}</span> : null}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
             </label>
             <label className="field full">
               Notes <span className="optional">optional</span>
