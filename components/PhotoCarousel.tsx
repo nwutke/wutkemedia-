@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type PointerEvent } from "react";
+import { useId, useRef, useState, type PointerEvent } from "react";
 import { CoverImage } from "@/components/CoverImage";
 
 export type CarouselPhoto = {
@@ -12,29 +12,13 @@ export type CarouselPhoto = {
 type PhotoCarouselProps = {
   photos: readonly CarouselPhoto[];
   label: string;
-  autoPlay?: boolean;
   sizes: string;
 };
 
-export function PhotoCarousel({
-  photos,
-  label,
-  autoPlay = false,
-  sizes,
-}: PhotoCarouselProps) {
+export function PhotoCarousel({ photos, label, sizes }: PhotoCarouselProps) {
   const labelId = useId();
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
   const startX = useRef<number | null>(null);
-
-  useEffect(() => {
-    if (!autoPlay || paused || photos.length < 2) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => {
-      setIndex((current) => (current + 1) % photos.length);
-    }, 4200);
-    return () => window.clearInterval(timer);
-  }, [autoPlay, paused, photos.length]);
 
   function go(next: number) {
     const total = photos.length;
@@ -43,7 +27,6 @@ export function PhotoCarousel({
 
   function onPointerDown(event: PointerEvent<HTMLDivElement>) {
     startX.current = event.clientX;
-    setPaused(true);
   }
 
   function onPointerUp(event: PointerEvent<HTMLDivElement>) {
@@ -51,7 +34,6 @@ export function PhotoCarousel({
     const delta = event.clientX - startX.current;
     startX.current = null;
     if (Math.abs(delta) > 40) go(index + (delta < 0 ? 1 : -1));
-    setPaused(false);
   }
 
   const photo = photos[index];
@@ -62,14 +44,6 @@ export function PhotoCarousel({
       role="region"
       aria-roledescription="carousel"
       aria-labelledby={labelId}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-          setPaused(false);
-        }
-      }}
     >
       <p id={labelId} className="sr-only">
         {label}
@@ -80,7 +54,6 @@ export function PhotoCarousel({
         onPointerUp={onPointerUp}
         onPointerCancel={() => {
           startX.current = null;
-          setPaused(false);
         }}
       >
         {photos.map((item, itemIndex) => (
