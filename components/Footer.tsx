@@ -5,15 +5,13 @@ import { studio } from "@/lib/content";
 export function Footer() {
   return (
     <footer>
-      <div className="wrap footer">
-        <div className="footer-brand">
-          <BrandLink />
-        </div>
-        <small>{studio.copyright}</small>
+      <div className="shell footer">
+        <BrandLink />
+        <p>{studio.copyright}</p>
         <div className="footer-links">
-          <a href="#pricing">Pricing</a>
+          <a href="#pricing">Rates</a>
           <ExternalLink href={studio.portfolioUrl}>Portfolio</ExternalLink>
-          <a href="#contact">Contact</a>
+          <a href={studio.emailHref}>{studio.email}</a>
         </div>
       </div>
     </footer>

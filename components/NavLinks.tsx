@@ -3,9 +3,10 @@
 import { useRef } from "react";
 
 const links = [
-  { href: "#services", label: "Services" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#work", label: "Recent work" },
+  { href: "#services", label: "Disciplines" },
+  { href: "#work", label: "Work" },
+  { href: "#pricing", label: "Rates" },
+  { href: "#approach", label: "Approach" },
 ];
 
 export function NavLinks() {
@@ -16,7 +17,7 @@ export function NavLinks() {
   }
 
   return (
-    <div className="links">
+    <div className="nav-links">
       {links.map((link) => (
         <a key={link.href} className="desk-link" href={link.href}>
           {link.label}
@@ -30,13 +31,13 @@ export function NavLinks() {
               {link.label}
             </a>
           ))}
-          <a className="button menu-cta" href="#contact" onClick={closeMenu}>
-            Start a project
+          <a className="button" href="#contact" onClick={closeMenu}>
+            Inquire
           </a>
         </div>
       </details>
-      <a className="button" href="#contact">
-        Start a project
+      <a className="button nav-cta" href="#contact">
+        Inquire
       </a>
     </div>
   );

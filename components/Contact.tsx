@@ -5,19 +5,23 @@ import { studio } from "@/lib/content";
 export function Contact() {
   return (
     <section className="section contact" id="contact" aria-labelledby="contact-heading">
-      <div className="wrap contact-grid">
+      <div className="shell contact-grid">
         <Reveal>
           <div className="contact-copy">
-            <p className="eyebrow">05 / Let&apos;s create something</p>
-            <h2 id="contact-heading">Your next idea starts here.</h2>
+            <p className="eyebrow">Inquiry</p>
+            <h2 id="contact-heading">
+              Tell us what you
+              <br />
+              want to <em>make.</em>
+            </h2>
             <p>
-              A new website, a fresh look, photos or a bigger creative idea? Tell
-              us what you have in mind.
+              A new website, a fresh look, photos, or listing media. Share the
+              project and we will reply by email.
             </p>
             <div className="contact-details">
-              <a href={studio.phoneHref}>{studio.phoneDisplay}</a>
               <a href={studio.emailHref}>{studio.email}</a>
-              <small>Based on Vancouver Island, BC</small>
+              <a href={studio.phoneHref}>{studio.phoneDisplay}</a>
+              <p>Serving {studio.serviceArea}.</p>
             </div>
           </div>
         </Reveal>

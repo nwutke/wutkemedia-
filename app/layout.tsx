@@ -1,33 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Syne } from "next/font/google";
+import { Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { description } from "@/lib/content";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
-const syne = Syne({
+const instrument = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: "400",
+  style: ["normal", "italic"],
   variable: "--font-display",
   display: "swap",
 });
 
-const inter = Inter({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
-const title = "Wutke Media — Creative for your next chapter.";
+const title = "Wutke Media — Creative studio on Vancouver Island.";
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
@@ -67,16 +61,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08080A",
-  colorScheme: "dark",
+  themeColor: "#FAF9F6",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="en-CA"
-      className={`${syne.variable} ${inter.variable} ${jetbrains.variable}`}
-    >
+    <html lang="en-CA" className={`${instrument.variable} ${jakarta.variable}`}>
       <body>
         <script
           dangerouslySetInnerHTML={{

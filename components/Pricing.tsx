@@ -4,57 +4,60 @@ import { realEstatePrices } from "@/lib/content";
 export function Pricing() {
   return (
     <section className="section pricing" id="pricing" aria-labelledby="pricing-heading">
-      <div className="wrap">
+      <div className="shell">
         <Reveal>
-          <div className="section-intro section-intro-split">
-            <div>
-              <p className="eyebrow">02 / Real Estate Media pricing</p>
-              <h2 className="price-title" id="pricing-heading">
-                Make your listing stand out.
-              </h2>
-            </div>
-            <p>Choose the media you need for your next listing.</p>
+          <div className="section-head">
+            <p className="eyebrow">Real estate media</p>
+            <h2 id="pricing-heading">
+              Studio rates for
+              <br />
+              the next <em>listing.</em>
+            </h2>
+            <p>Choose the media you need. Other services are quoted on request.</p>
           </div>
         </Reveal>
-        <div className="rate-board">
-          <article className="rate-card rate-card-featured">
-            <p className="rate-kicker">Studio menu</p>
-            <h3>Full Listing Package</h3>
-            <p className="price-amount">${realEstatePrices.fullPackage}</p>
+        <div className="rate-sheet">
+          <article className="rate-feature">
+            <p className="eyebrow">Full Listing Package</p>
+            <p className="rate-price">${realEstatePrices.fullPackage}</p>
             <p>Includes Photos, Drone Photos, Floor Plans and Video Tour.</p>
-            <a className="button button-accent" href="#contact">
-              Let&apos;s plan your shoot
+            <a className="button" href="#contact">
+              Plan a listing shoot
             </a>
           </article>
-          <ul className="rate-grid" aria-label="Real estate media prices">
-            <li className="rate-card">
-              <p className="rate-kicker">Photos</p>
-              <h3>Photos only</h3>
-              <p className="rate-price">${realEstatePrices.photosOnly}</p>
+          <ul className="rate-list" aria-label="Real estate media prices">
+            <li>
+              <div>
+                <h3>Photos only</h3>
+              </div>
+              <p>${realEstatePrices.photosOnly}</p>
             </li>
-            <li className="rate-card">
-              <p className="rate-kicker">Floor Plan</p>
-              <h3>Floor Plan</h3>
-              <p className="rate-note">Up to 2,000 sq ft</p>
-              <p className="rate-price">${realEstatePrices.floorPlanUpTo}</p>
+            <li>
+              <div>
+                <h3>Floor Plan</h3>
+                <span>Up to 2,000 sq ft</span>
+              </div>
+              <p>${realEstatePrices.floorPlanUpTo}</p>
             </li>
-            <li className="rate-card">
-              <p className="rate-kicker">Floor Plan</p>
-              <h3>Floor Plan</h3>
-              <p className="rate-note">Over 2,000 sq ft</p>
-              <p className="rate-price">${realEstatePrices.floorPlanOver}</p>
+            <li>
+              <div>
+                <h3>Floor Plan</h3>
+                <span>Over 2,000 sq ft</span>
+              </div>
+              <p>${realEstatePrices.floorPlanOver}</p>
             </li>
-            <li className="rate-card">
-              <p className="rate-kicker">Video Tour</p>
-              <h3>Video Tour</h3>
-              <p className="rate-note">Starting at</p>
-              <p className="rate-price">${realEstatePrices.videoTourFrom}</p>
+            <li>
+              <div>
+                <h3>Video Tour</h3>
+                <span>Starting at</span>
+              </div>
+              <p>${realEstatePrices.videoTourFrom}</p>
             </li>
           </ul>
         </div>
-        <p className="price-foot">
-          All other services — web design, graphic design, photo & video, social
-          media management and headshots: Contact for a quote.
+        <p className="rate-note">
+          Web design, graphic design, photo and video, social media management,
+          and headshots: contact for a quote.
         </p>
       </div>
     </section>

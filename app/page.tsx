@@ -1,11 +1,10 @@
+import { Approach } from "@/components/Approach";
 import { Contact } from "@/components/Contact";
-import { Design } from "@/components/Design";
+import { Disciplines } from "@/components/Disciplines";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Pricing } from "@/components/Pricing";
-import { Ribbon } from "@/components/Ribbon";
-import { Services } from "@/components/Services";
 import { Work } from "@/components/Work";
 
 export default function HomePage() {
@@ -14,11 +13,10 @@ export default function HomePage() {
       <Header />
       <main id="main">
         <Hero />
-        <Ribbon />
-        <Services />
-        <Pricing />
+        <Disciplines />
         <Work />
-        <Design />
+        <Pricing />
+        <Approach />
         <Contact />
       </main>
       <Footer />
