@@ -28,14 +28,14 @@ export const bookingPackages = [
     startingAt: false,
   },
   {
-    id: "floor-plan-up-to",
+    id: "floor-plan-under-2000",
     name: "Floor Plan (up to 2,000 sq ft)",
     detail: "Up to 2,000 sq ft",
     priceCents: realEstatePrices.floorPlanUpTo * 100,
     startingAt: false,
   },
   {
-    id: "floor-plan-over",
+    id: "floor-plan-over-2000",
     name: "Floor Plan (over 2,000 sq ft)",
     detail: "Over 2,000 sq ft",
     priceCents: realEstatePrices.floorPlanOver * 100,
@@ -115,8 +115,62 @@ export const fallbackRules: AvailabilityRule[] = [
   { day_of_week: 6, enabled: false, slots: [], duration_minutes: 60 },
 ];
 
+const packageAliases: Record<string, BookingPackageId> = {
+  "floor-plan-up-to": "floor-plan-under-2000",
+  "floor-plan-over": "floor-plan-over-2000",
+};
+
 export function getPackage(id: string) {
-  return bookingPackages.find((item) => item.id === id) ?? null;
+  const canonical = packageAliases[id] ?? id;
+  return bookingPackages.find((item) => item.id === canonical) ?? null;
+}
+
+export function togglePackageSelection(
+  current: BookingPackageId[],
+  id: BookingPackageId,
+) {
+  if (current.includes(id)) {
+    return current.filter((item) => item !== id);
+  }
+  if (id === "full-listing") return ["full-listing"] as BookingPackageId[];
+
+  let next = current.filter((item) => item !== "full-listing");
+  if (id === "floor-plan-under-2000") {
+    next = next.filter((item) => item !== "floor-plan-over-2000");
+  }
+  if (id === "floor-plan-over-2000") {
+    next = next.filter((item) => item !== "floor-plan-under-2000");
+  }
+  return [...next, id];
+}
+
+export function resolvePackageSelection(ids: string[]) {
+  const resolved: (typeof bookingPackages)[number][] = [];
+  for (const id of ids) {
+    const selected = getPackage(id.trim());
+    if (!selected) return { error: "Choose a valid service." };
+    if (!resolved.some((item) => item.id === selected.id)) resolved.push(selected);
+  }
+  if (resolved.length === 0) return { error: "Select at least one service." };
+
+  const selectedIds = resolved.map((item) => item.id);
+  if (selectedIds.includes("full-listing") && selectedIds.length > 1) {
+    return { error: "The Full Listing Package already includes the other services." };
+  }
+  if (
+    selectedIds.includes("floor-plan-under-2000") &&
+    selectedIds.includes("floor-plan-over-2000")
+  ) {
+    return { error: "Choose only one floor plan." };
+  }
+
+  return {
+    packages: resolved,
+    packageId: resolved.map((item) => item.id).join(","),
+    packageName: resolved.map((item) => item.name).join(" + "),
+    basePriceCents: resolved.reduce((sum, item) => sum + item.priceCents, 0),
+    startingAt: resolved.some((item) => item.startingAt),
+  };
 }
 
 export function formatCad(cents: number) {

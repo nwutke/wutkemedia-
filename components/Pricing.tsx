@@ -13,13 +13,13 @@ const rates = [
     title: "Floor Plan",
     detail: "Up to 2,000 sq ft",
     price: `$${realEstatePrices.floorPlanUpTo}`,
-    packageId: "floor-plan-up-to",
+    packageId: "floor-plan-under-2000",
   },
   {
     title: "Floor Plan",
     detail: "Over 2,000 sq ft",
     price: `$${realEstatePrices.floorPlanOver}`,
-    packageId: "floor-plan-over",
+    packageId: "floor-plan-over-2000",
   },
   {
     title: "Video Tour",

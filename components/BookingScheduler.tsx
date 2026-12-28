@@ -8,6 +8,7 @@ import {
   formatCad,
   formatSlotLabel,
   getPackage,
+  togglePackageSelection,
   travelFeeForCity,
   type AvailabilityResponse,
   type BookingPackageId,
@@ -32,7 +33,7 @@ export function BookingScheduler() {
 
   const [availability, setAvailability] = useState<AvailabilityResponse | null>(null);
   const [loadError, setLoadError] = useState("");
-  const [packageId, setPackageId] = useState<BookingPackageId>(initialPackage);
+  const [packageIds, setPackageIds] = useState<BookingPackageId[]>([initialPackage]);
   const [city, setCity] = useState<(typeof BOOKING_CITIES)[number]>("Port Alberni");
   const [otherCity, setOtherCity] = useState("");
   const [date, setDate] = useState("");
@@ -55,6 +56,8 @@ export function BookingScheduler() {
       base_price_cents: number;
       travel_fee_cents: number;
       total_price_cents: number;
+      starting_at?: boolean;
+      services?: { id: string; name: string; price_cents: number; starting_at: boolean }[];
     };
     ics: string;
   } | null>(null);
@@ -77,14 +80,18 @@ export function BookingScheduler() {
     };
   }, []);
 
-  const selectedPackage = getPackage(packageId) ?? bookingPackages[0];
+  const selectedPackages = packageIds
+    .map((id) => getPackage(id))
+    .filter((item): item is NonNullable<typeof item> => Boolean(item));
+  const basePrice = selectedPackages.reduce((sum, item) => sum + item.priceCents, 0);
+  const startingAt = selectedPackages.some((item) => item.startingAt);
   const resolvedCity = city === "Other" ? otherCity : city;
   const travelFee = availability
     ? travelFeeForCity(resolvedCity || "Other", availability.settings)
     : city === "Port Alberni"
       ? 0
       : 7500;
-  const total = selectedPackage.priceCents + (resolvedCity ? travelFee : 0);
+  const total = basePrice + (resolvedCity ? travelFee : 0);
 
   const selectedDay = availability?.days.find((day) => day.date === date);
   const months = useMemo(() => {
@@ -108,7 +115,7 @@ export function BookingScheduler() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          packageId,
+          packageIds,
           city,
           otherCity,
           date,
@@ -151,21 +158,28 @@ export function BookingScheduler() {
           .
         </p>
         <dl className="price-summary">
+          {(confirmation.booking.services ?? []).map((service) => (
+            <div key={service.id}>
+              <dt>
+                {service.name} — {service.starting_at ? "Starting at " : ""}
+                {formatCad(service.price_cents)}
+              </dt>
+              <dd>
+                {service.starting_at ? "Starting at " : ""}
+                {formatCad(service.price_cents)}
+              </dd>
+            </div>
+          ))}
           <div>
-            <dt>Base package</dt>
-            <dd>{formatCad(confirmation.booking.base_price_cents)}</dd>
-          </div>
-          <div>
-            <dt>
-              {fee > 0
-                ? `Travel fee (outside ${availability?.settings.home_city ?? "Port Alberni"})`
-                : "Travel fee"}
-            </dt>
+            <dt>Travel fee — {formatCad(fee)}</dt>
             <dd>{formatCad(fee)}</dd>
           </div>
           <div className="price-total">
             <dt>Total</dt>
-            <dd>{formatCad(confirmation.booking.total_price_cents)}</dd>
+            <dd>
+              {confirmation.booking.starting_at ? "Starting at " : ""}
+              {formatCad(confirmation.booking.total_price_cents)}
+            </dd>
           </div>
         </dl>
         <p className="book-note">
@@ -184,29 +198,38 @@ export function BookingScheduler() {
         <p className="kicker">Book a shoot</p>
         <h1>Reserve a listing shoot.</h1>
         <p className="book-lede">
-          Choose a package, city, and open evening. Shoots are held in Pacific Time.
+          Select one or more services, then choose a city and an open evening. Shoots are held in Pacific Time.
         </p>
 
         <fieldset>
-          <legend>Package</legend>
+          <legend>Services</legend>
+          <p className="book-note">Select one or more services.</p>
           <div className="choice-grid">
-            {bookingPackages.map((item) => (
-              <label key={item.id} className={packageId === item.id ? "choice is-on" : "choice"}>
-                <input
-                  type="radio"
-                  name="package"
-                  value={item.id}
-                  checked={packageId === item.id}
-                  onChange={() => setPackageId(item.id)}
-                />
-                <span className="choice-name">{item.name}</span>
-                <span className="choice-detail">{item.detail}</span>
-                <span className="choice-price">
-                  {item.startingAt ? "Starting at " : ""}
-                  {formatCad(item.priceCents)}
-                </span>
-              </label>
-            ))}
+            {bookingPackages.map((item) => {
+              const selected = packageIds.includes(item.id);
+              return (
+                <label key={item.id} className={selected ? "choice is-on" : "choice"}>
+                  <input
+                    type="checkbox"
+                    name="services"
+                    value={item.id}
+                    checked={selected}
+                    onChange={() =>
+                      setPackageIds((current) => togglePackageSelection(current, item.id))
+                    }
+                  />
+                  <span className="choice-name">
+                    {item.name}
+                    {selected ? <span className="choice-check" aria-hidden="true">✓</span> : null}
+                  </span>
+                  <span className="choice-detail">{item.detail}</span>
+                  <span className="choice-price">
+                    {item.startingAt ? "Starting at " : ""}
+                    {formatCad(item.priceCents)}
+                  </span>
+                </label>
+              );
+            })}
           </div>
         </fieldset>
 
@@ -319,14 +342,14 @@ export function BookingScheduler() {
         </fieldset>
 
         {formError ? <p className="form-banner">{formError}</p> : null}
-        <button className="button" type="submit" disabled={submitting || !date || !time}>
+        <button className="button" type="submit" disabled={submitting || !date || !time || packageIds.length === 0}>
           {submitting ? "Booking…" : "Confirm booking"}
         </button>
       </form>
 
       <aside className="book-summary">
         <p className="kicker">Price summary</p>
-        <h2>{selectedPackage.name}</h2>
+        <h2>{selectedPackages.map((item) => item.name).join(" + ") || "Choose a service"}</h2>
         <p>{resolvedCity || "Choose a city"}</p>
         <p>
           {date && time
@@ -334,35 +357,36 @@ export function BookingScheduler() {
             : "Choose a date and time"}
         </p>
         <dl className="price-summary">
+          {selectedPackages.map((item) => (
+            <div key={item.id}>
+              <dt>
+                {item.name} — {item.startingAt ? "Starting at " : ""}
+                {formatCad(item.priceCents)}
+              </dt>
+              <dd>
+                {item.startingAt ? "Starting at " : ""}
+                {formatCad(item.priceCents)}
+              </dd>
+            </div>
+          ))}
           <div>
-            <dt>Base package</dt>
-            <dd>
-              {selectedPackage.startingAt ? "Starting at " : ""}
-              {formatCad(selectedPackage.priceCents)}
-            </dd>
-          </div>
-          <div>
-            <dt>
-              {travelFee > 0 && resolvedCity
-                ? `${formatCad(travelFee)} Travel Fee (outside ${availability?.settings.home_city ?? "Port Alberni"})`
-                : "Travel fee"}
-            </dt>
+            <dt>Travel fee — {resolvedCity ? formatCad(travelFee) : "—"}</dt>
             <dd>{resolvedCity ? formatCad(travelFee) : "—"}</dd>
           </div>
           <div className="price-total">
             <dt>Total</dt>
-            <dd>{resolvedCity ? formatCad(total) : "—"}</dd>
+            <dd>
+              {resolvedCity ? (
+                <>
+                  {startingAt ? "Starting at " : ""}
+                  {formatCad(total)}
+                </>
+              ) : (
+                "—"
+              )}
+            </dd>
           </div>
         </dl>
-        {resolvedCity ? (
-          <p className="book-note">
-            Base Package {formatCad(selectedPackage.priceCents)}
-            {travelFee > 0
-              ? ` + ${formatCad(travelFee)} Travel Fee (outside ${availability?.settings.home_city ?? "Port Alberni"})`
-              : " + $0 travel fee"}{" "}
-            = Total {formatCad(total)}
-          </p>
-        ) : null}
       </aside>
     </div>
   );

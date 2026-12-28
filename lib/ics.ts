@@ -4,6 +4,7 @@ export type CalendarBooking = {
   start_time: string;
   duration_minutes: number;
   timezone: string;
+  package_id?: string;
   package_name: string;
   city: string;
   travel_fee_cents: number;
@@ -97,7 +98,7 @@ export function buildCalendar(bookings: CalendarBooking[]) {
       `Phone: ${booking.client_phone}`,
       `Email: ${booking.client_email}`,
       `Package: ${booking.package_name}`,
-      `Total: ${money(booking.total_price_cents)}`,
+      `${booking.package_id?.includes("video-tour") ? "Total starting at" : "Total"}: ${money(booking.total_price_cents)}`,
       booking.travel_fee_cents > 0
         ? `Travel fee: ${money(booking.travel_fee_cents)}`
         : "Travel fee: $0",

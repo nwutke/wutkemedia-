@@ -856,8 +856,15 @@ footer {
 }
 
 .choice input { position: absolute; opacity: 0; pointer-events: none; }
-.choice-name { font-weight: 600; }
+.choice-name {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 600;
+}
+.choice-check { font-weight: 600; }
 .choice-detail { color: var(--slate); font-size: 14px; }
+.choice.is-on .choice-detail { color: #d5d8de; }
 .choice-price { font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .choice.is-on,
 .pill.is-on,

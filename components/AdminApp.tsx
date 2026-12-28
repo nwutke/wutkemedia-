@@ -34,6 +34,7 @@ type Booking = {
   id: string;
   booking_date: string;
   start_time: string;
+  package_id: string;
   package_name: string;
   city: string;
   total_price_cents: number;
@@ -549,6 +550,7 @@ function BookingList({
               {booking.client_name} · {booking.client_phone} · {booking.client_email}
             </p>
             <p>
+              {booking.package_id?.includes("video-tour") ? "Starting at " : ""}
               {formatCad(booking.total_price_cents)}
               {booking.travel_fee_cents > 0
                 ? ` · includes ${formatCad(booking.travel_fee_cents)} travel fee`

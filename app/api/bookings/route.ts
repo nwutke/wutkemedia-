@@ -1,8 +1,8 @@
 import { loadAvailability } from "@/lib/availability";
 import {
   BOOKING_CITIES,
-  getPackage,
   isEmail,
+  resolvePackageSelection,
   travelFeeForCity,
 } from "@/lib/booking";
 import { buildCalendar } from "@/lib/ics";
@@ -10,6 +10,7 @@ import { createAnonClient } from "@/lib/supabase";
 
 type BookingBody = {
   packageId?: string;
+  packageIds?: string[];
   city?: string;
   otherCity?: string;
   date?: string;
@@ -41,7 +42,12 @@ export async function POST(request: Request) {
     return Response.json({ error: "Send the booking as JSON." }, { status: 400 });
   }
 
-  const selectedPackage = getPackage(clean(body.packageId, 40));
+  const requestedIds = Array.isArray(body.packageIds)
+    ? body.packageIds.filter((id): id is string => typeof id === "string")
+    : typeof body.packageId === "string"
+      ? [body.packageId]
+      : [];
+  const selection = resolvePackageSelection(requestedIds);
   const cityChoice = clean(body.city, 80);
   const otherCity = clean(body.otherCity, 80);
   const city = cityChoice === "Other" ? otherCity : cityChoice;
@@ -53,8 +59,8 @@ export async function POST(request: Request) {
   const address = clean(body.address, 200);
   const notes = clean(body.notes, 1000);
 
-  if (!selectedPackage) {
-    return Response.json({ error: "Choose a package." }, { status: 400 });
+  if ("error" in selection) {
+    return Response.json({ error: selection.error }, { status: 400 });
   }
   if (!BOOKING_CITIES.includes(cityChoice as (typeof BOOKING_CITIES)[number]) || !city) {
     return Response.json({ error: "Choose a city." }, { status: 400 });
@@ -86,7 +92,7 @@ export async function POST(request: Request) {
   }
 
   const travelFee = travelFeeForCity(city, availability.settings);
-  const total = selectedPackage.priceCents + travelFee;
+  const total = selection.basePriceCents + travelFee;
   const id = crypto.randomUUID();
 
   const { error } = await supabase.from("bookings").insert({
@@ -95,9 +101,9 @@ export async function POST(request: Request) {
     start_time: time,
     duration_minutes: slot.durationMinutes,
     timezone: availability.settings.timezone,
-    package_id: selectedPackage.id,
-    package_name: selectedPackage.name,
-    base_price_cents: selectedPackage.priceCents,
+    package_id: selection.packageId,
+    package_name: selection.packageName,
+    base_price_cents: selection.basePriceCents,
     city,
     travel_fee_cents: travelFee,
     total_price_cents: total,
@@ -122,9 +128,9 @@ export async function POST(request: Request) {
     start_time: time,
     duration_minutes: slot.durationMinutes,
     timezone: availability.settings.timezone,
-    package_id: selectedPackage.id,
-    package_name: selectedPackage.name,
-    base_price_cents: selectedPackage.priceCents,
+    package_id: selection.packageId,
+    package_name: selection.packageName,
+    base_price_cents: selection.basePriceCents,
     city,
     travel_fee_cents: travelFee,
     total_price_cents: total,
@@ -137,7 +143,16 @@ export async function POST(request: Request) {
   };
 
   return Response.json({
-    booking,
+    booking: {
+      ...booking,
+      starting_at: selection.startingAt,
+      services: selection.packages.map((item) => ({
+        id: item.id,
+        name: item.name,
+        price_cents: item.priceCents,
+        starting_at: item.startingAt,
+      })),
+    },
     ics: buildCalendar([booking]),
   });
 }
