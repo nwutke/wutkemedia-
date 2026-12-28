@@ -126,8 +126,6 @@ header,
 
 .desk-link:hover { color: var(--accent); }
 
-.nav-menu { display: none; }
-
 .button {
   display: inline-flex;
   align-items: center;
@@ -855,44 +853,6 @@ footer {
 
   .desk-link { display: none; }
   .nav-cta { min-height: 40px; padding: 0 12px; }
-
-  .nav-menu {
-    display: block;
-    position: relative;
-  }
-
-  .nav-menu summary {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    cursor: pointer;
-    list-style: none;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-  }
-
-  .nav-menu summary::-webkit-details-marker { display: none; }
-
-  .nav-menu div {
-    position: absolute;
-    top: calc(100% + 12px);
-    right: 0;
-    z-index: 5;
-    display: flex;
-    flex-direction: column;
-    min-width: min(280px, calc(100vw - 32px));
-    padding: 10px;
-    background: var(--white);
-    border: 1px solid var(--line);
-  }
-
-  .nav-menu a {
-    padding: 14px 12px;
-    font-size: 15px;
-  }
-
-  .nav-menu .button { width: 100%; margin-top: 6px; }
 
   h1 { font-size: clamp(44px, 13vw, 58px); }
   h2 { font-size: clamp(30px, 9vw, 40px); }
