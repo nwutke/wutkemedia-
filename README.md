@@ -22,17 +22,19 @@ Copy `.env.example` to `.env.local` for local development. Do not commit secrets
 
 | Variable | Required to send mail | Purpose |
 | --- | --- | --- |
-| `RESEND_API_KEY` | Yes | Resend API key. The contact route calls the Resend REST API. No SDK is installed. |
+| `RESEND_API_KEY` | Yes | Resend API key. The contact route and booking confirmations call the Resend REST API. No SDK is installed. |
 | `CONTACT_TO_EMAIL` | Yes | Inbox that receives enquiries, for example `nicholaswutke@gmail.com`. |
 | `CONTACT_FROM_EMAIL` | Yes | Verified sender. Either `hello@yourdomain.com` or `Wutke Media <hello@yourdomain.com>`. |
 | `NEXT_PUBLIC_SITE_URL` | No | Public site origin for canonical links, Open Graph, and the sitemap. Example: `https://wutkemedia.com`. On Vercel, the deployment URL is used when this is unset. |
 | `NEXT_PUBLIC_SUPABASE_URL` | Yes, for live booking | Supabase project URL. |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Yes, for live booking | Supabase anon or publishable key. Used by public booking routes and admin sign-in. |
 | `ADMIN_EMAIL` | No | Admin sign-in email. Defaults to the studio inbox when unset. |
+| `BOOKING_FROM_EMAIL` | No | Sender for booking emails. Defaults to `Wutke Media <onboarding@resend.dev>`. |
+| `BOOKING_NOTIFICATION_EMAIL` | No | Inbox that receives new-booking notices. Defaults to `ADMIN_EMAIL`, then the studio inbox. |
 
 Booking uses the anon key only. Do not set a service role key. The schema, RLS policies, and RPCs are in `supabase/booking-schema.sql`. If the Supabase variables are missing, `GET /api/availability` falls back to Monday–Friday at 5:30 PM and booking writes stay unavailable.
 
-`/book` is the public scheduler. `/admin` is the studio backend for availability, blocked dates, bookings, and the OneCalendar WebCal feed.
+`/book` is the public scheduler. `/admin` is the studio backend for availability, blocked dates, bookings, and the OneCalendar WebCal feed. After a booking is saved, the site emails the client and the studio when `RESEND_API_KEY` is set. If that key is missing, the booking still saves and the server logs a warning.
 
 If `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, or `CONTACT_FROM_EMAIL` is missing or invalid, `POST /api/contact` does not send mail. It returns a message asking the visitor to email or call, and the server logs which variables are missing. Nothing in the repository contains an API key.
 

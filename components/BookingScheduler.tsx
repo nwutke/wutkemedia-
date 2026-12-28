@@ -52,6 +52,7 @@ export function BookingScheduler() {
       start_time: string;
       duration_minutes: number;
       city: string;
+      client_email: string;
       property_address: string;
       base_price_cents: number;
       travel_fee_cents: number;
@@ -60,6 +61,7 @@ export function BookingScheduler() {
       services?: { id: string; name: string; price_cents: number; starting_at: boolean }[];
     };
     ics: string;
+    emailSent: boolean;
   } | null>(null);
 
   useEffect(() => {
@@ -131,11 +133,16 @@ export function BookingScheduler() {
         error?: string;
         booking?: NonNullable<typeof confirmation>["booking"];
         ics?: string;
+        emailStatus?: { clientSent?: boolean };
       };
       if (!response.ok || !payload.booking || !payload.ics) {
         throw new Error(payload.error || "The booking could not be saved.");
       }
-      setConfirmation({ booking: payload.booking, ics: payload.ics });
+      setConfirmation({
+        booking: payload.booking,
+        ics: payload.ics,
+        emailSent: Boolean(payload.emailStatus?.clientSent),
+      });
     } catch (error) {
       setFormError(error instanceof Error ? error.message : "The booking could not be saved.");
     } finally {
@@ -185,6 +192,11 @@ export function BookingScheduler() {
         <p className="book-note">
           {confirmation.booking.property_address}, {confirmation.booking.city}
         </p>
+        {confirmation.emailSent ? (
+          <p className="book-note">
+            A confirmation email has been sent to {confirmation.booking.client_email}.
+          </p>
+        ) : null}
         <button className="button" type="button" onClick={() => downloadIcs(confirmation.ics)}>
           Download .ics Calendar Event
         </button>

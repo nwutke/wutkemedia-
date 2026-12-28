@@ -5,6 +5,7 @@ import {
   resolvePackageSelection,
   travelFeeForCity,
 } from "@/lib/booking";
+import { sendBookingEmails } from "@/lib/booking-emails";
 import { buildCalendar } from "@/lib/ics";
 import { createAnonClient } from "@/lib/supabase";
 
@@ -142,6 +143,9 @@ export async function POST(request: Request) {
     status: "confirmed",
   };
 
+  const ics = buildCalendar([booking]);
+  const emailStatus = await sendBookingEmails(booking, ics);
+
   return Response.json({
     booking: {
       ...booking,
@@ -153,6 +157,7 @@ export async function POST(request: Request) {
         starting_at: item.startingAt,
       })),
     },
-    ics: buildCalendar([booking]),
+    ics,
+    emailStatus,
   });
 }
