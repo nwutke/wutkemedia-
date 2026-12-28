@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useRef } from "react";
 
 const links = [
-  { href: "/#services", label: "Disciplines" },
-  { href: "/#work", label: "Work" },
-  { href: "/#pricing", label: "Rates" },
+  { href: "/#services", label: "Services" },
+  { href: "/#gallery", label: "Work" },
+  { href: "/rates", label: "Rates" },
   { href: "/#process", label: "Process" },
 ];
 

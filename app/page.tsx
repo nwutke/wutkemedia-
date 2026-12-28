@@ -4,7 +4,6 @@ import { Disciplines } from "@/components/Disciplines";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
-import { Pricing } from "@/components/Pricing";
 import { Work } from "@/components/Work";
 
 export default function HomePage() {
@@ -15,7 +14,6 @@ export default function HomePage() {
         <Hero />
         <Disciplines />
         <Work />
-        <Pricing />
         <Approach />
         <Contact />
       </main>

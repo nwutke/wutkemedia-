@@ -10,16 +10,10 @@ const rates = [
     packageId: "photos-only",
   },
   {
-    title: "Floor Plan",
-    detail: "Up to 2,000 sq ft",
-    price: `$${realEstatePrices.floorPlanUpTo}`,
+    title: "Floor plan",
+    detail: `$${realEstatePrices.floorPlanUpTo} up to 2,000 sqft / $${realEstatePrices.floorPlanOver} over 2,000 sqft`,
+    price: `$${realEstatePrices.floorPlanUpTo} / $${realEstatePrices.floorPlanOver}`,
     packageId: "floor-plan-under-2000",
-  },
-  {
-    title: "Floor Plan",
-    detail: "Over 2,000 sq ft",
-    price: `$${realEstatePrices.floorPlanOver}`,
-    packageId: "floor-plan-over-2000",
   },
   {
     title: "Video Tour",
@@ -37,21 +31,21 @@ export function Pricing() {
           <div className="section-head">
             <p className="kicker">Real estate media</p>
             <h2 id="pricing-heading">Studio rates for the next listing.</h2>
-            <p>Choose the media you need. Other services are quoted on request.</p>
+            <p>Choose the media you need. Other services are booked as a free consultation.</p>
           </div>
         </Reveal>
         <div className="rate-board">
           <article className="rate-feature">
             <p className="kicker">Full Listing Package</p>
             <p className="rate-price">${realEstatePrices.fullPackage}</p>
-            <p>Includes Photos, Drone Photos, Floor Plans and Video Tour.</p>
+            <p>Photos, Drone Photos, Floor Plans and Video Tour.</p>
             <Link className="button button-invert" href="/book?package=full-listing">
               Book Now
             </Link>
           </article>
           <div className="rate-cards">
             {rates.map((rate) => (
-              <article key={`${rate.title}-${rate.detail}`} className="rate-card">
+              <article key={rate.title} className="rate-card">
                 <p className="kicker">{rate.detail}</p>
                 <h3>{rate.title}</h3>
                 <p className="rate-card-price">{rate.price}</p>
@@ -64,7 +58,11 @@ export function Pricing() {
         </div>
         <p className="rate-note">
           Web design, graphic design, photo and video, social media management,
-          and headshots: contact for a quote.
+          and headshots:{" "}
+          <Link className="text-link" href="/#contact">
+            Book free consultation
+          </Link>
+          .
         </p>
       </div>
     </section>

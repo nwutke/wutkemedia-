@@ -43,28 +43,28 @@ export const disciplines = [
     index: "01",
     title: "Web Design",
     body: "Websites for businesses, professionals and personal brands. A home online that feels like you.",
-    href: "#contact",
-    cta: "Contact for a quote",
+    href: "/#contact",
+    cta: "Book free consultation",
   },
   {
     index: "02",
     title: "Graphic & Brand Design",
     body: "Logos, branding, print materials and social graphics for a consistent visual identity.",
-    href: "#contact",
-    cta: "Contact for a quote",
+    href: "/#contact",
+    cta: "Book free consultation",
   },
   {
     index: "03",
     title: "Photo & Video",
     body: "Photography and video for your business, products, events and brand stories. Headshots and social media management are available as well.",
-    href: "#contact",
-    cta: "Contact for a quote",
+    href: "/#contact",
+    cta: "Book free consultation",
   },
   {
     index: "04",
     title: "Real Estate Media",
     body: "Photos, drone photos, floor plans and video tours for listings.",
-    href: "#pricing",
+    href: "/rates",
     cta: "View studio rates",
   },
 ] as const;
@@ -143,6 +143,8 @@ export const gallery = [
     span: "half",
   },
 ] as const;
+
+export const galleryPreview = gallery.slice(0, 6);
 
 export const contactUnavailableMessage = `The contact form isn’t available right now. Email ${studio.email} or call ${studio.phoneDisplay} and we’ll get your message.`;
 

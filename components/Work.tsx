@@ -1,36 +1,27 @@
-import { CoverImage } from "@/components/CoverImage";
 import { ExternalLink } from "@/components/ExternalLink";
+import { PhotoCarousel } from "@/components/PhotoCarousel";
 import { Reveal } from "@/components/Reveal";
-import { gallery, studio } from "@/lib/content";
+import { galleryPreview, studio } from "@/lib/content";
 
 export function Work() {
   return (
-    <section className="section work" id="work" aria-labelledby="work-heading">
+    <section className="section work" id="gallery" aria-labelledby="work-heading">
       <div className="shell">
         <Reveal>
-          <div className="section-head section-head-split">
-            <div>
-              <p className="kicker">Selected work</p>
-              <h2 id="work-heading">A gallery of recent photographs.</h2>
-            </div>
-            <ExternalLink className="button" href={studio.portfolioUrl}>
-              Open the ZList portfolio
-            </ExternalLink>
+          <div className="section-head">
+            <p className="kicker">Gallery</p>
+            <h2 id="work-heading">A gallery of recent photographs.</h2>
           </div>
         </Reveal>
-        <div className="bento">
-          {gallery.map((item) => (
-            <figure key={item.src} className={`bento-item bento-${item.span}`}>
-              <div className="bento-photo">
-                <CoverImage
-                  src={item.src}
-                  alt={item.alt}
-                  sizes="(max-width: 800px) 100vw, 50vw"
-                />
-              </div>
-              <figcaption>{item.caption}</figcaption>
-            </figure>
-          ))}
+        <PhotoCarousel
+          photos={galleryPreview}
+          label="Gallery"
+          sizes="(max-width: 800px) 100vw, 1240px"
+        />
+        <div className="gallery-cta">
+          <ExternalLink className="button" href={studio.portfolioUrl}>
+            View full portfolio
+          </ExternalLink>
         </div>
         <Reveal>
           <aside className="site-note">

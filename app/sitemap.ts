@@ -10,6 +10,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: `${getSiteUrl()}/rates`,
+      lastModified: "2026-12-28",
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${getSiteUrl()}/book`,
       lastModified: "2026-12-28",
       changeFrequency: "weekly",

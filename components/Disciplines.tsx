@@ -7,7 +7,7 @@ export function Disciplines() {
       <div className="shell">
         <Reveal>
           <div className="section-head">
-            <p className="kicker">Disciplines</p>
+            <p className="kicker">Services</p>
             <h2 id="services-heading">Four practices. One studio.</h2>
             <p>
               Web design, graphic and brand design, photo and video, and real
