@@ -29,7 +29,7 @@ export function Pricing() {
       <div className="shell">
         <Reveal>
           <div className="section-head">
-            <p className="kicker">Real estate media</p>
+            <p className="eyebrow-pill">Real estate media</p>
             <h2 id="pricing-heading">Studio rates for the next listing.</h2>
             <p>Choose the media you need. Other services are booked as a free consultation.</p>
           </div>

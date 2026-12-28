@@ -13,9 +13,15 @@ type PhotoCarouselProps = {
   photos: readonly CarouselPhoto[];
   label: string;
   sizes: string;
+  showThumbs?: boolean;
 };
 
-export function PhotoCarousel({ photos, label, sizes }: PhotoCarouselProps) {
+export function PhotoCarousel({
+  photos,
+  label,
+  sizes,
+  showThumbs = false,
+}: PhotoCarouselProps) {
   const labelId = useId();
   const [index, setIndex] = useState(0);
   const startX = useRef<number | null>(null);
@@ -106,6 +112,22 @@ export function PhotoCarousel({ photos, label, sizes }: PhotoCarouselProps) {
           {index + 1} / {photos.length}
         </p>
       </div>
+      {showThumbs ? (
+        <div className="photo-carousel-thumbs">
+          {photos.map((item, itemIndex) => (
+            <button
+              key={item.src}
+              type="button"
+              className={itemIndex === index ? "is-active" : undefined}
+              aria-label={`Show ${item.caption}`}
+              aria-pressed={itemIndex === index}
+              onClick={() => go(itemIndex)}
+            >
+              <CoverImage src={item.src} alt="" sizes="120px" />
+            </button>
+          ))}
+        </div>
+      ) : null}
     </div>
   );
 }
