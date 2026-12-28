@@ -9,7 +9,7 @@ export function Work() {
       <div className="shell">
         <Reveal>
           <div className="section-head">
-            <p className="eyebrow-pill">Selected work</p>
+            <p className="section-eyebrow">Selected work</p>
             <h2 id="work-heading">A gallery of recent photographs.</h2>
           </div>
         </Reveal>

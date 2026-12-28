@@ -25,7 +25,7 @@ export function Approach() {
       <div className="shell">
         <Reveal>
           <div className="section-head">
-            <p className="eyebrow-pill">How it works</p>
+            <p className="section-eyebrow">How it works</p>
             <h2 id="process-heading">Book, make, deliver.</h2>
           </div>
         </Reveal>

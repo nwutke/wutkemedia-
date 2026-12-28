@@ -7,7 +7,7 @@ export function Disciplines() {
       <div className="shell">
         <Reveal>
           <div className="section-head">
-            <p className="eyebrow-pill">Services</p>
+            <p className="section-eyebrow">Services</p>
             <h2 id="services-heading">Four practices. One studio.</h2>
           </div>
         </Reveal>
