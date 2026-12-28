@@ -258,7 +258,7 @@ h3 {
 }
 
 .hero {
-  padding: 18px 0 0;
+  padding: 14px 0 0;
   background: transparent;
 }
 
@@ -348,6 +348,8 @@ h3 {
   scroll-margin-top: calc(var(--header) + 16px);
   background: transparent;
 }
+
+.hero + .section { padding-top: 14px; }
 
 .section-head { max-width: 680px; margin-bottom: 16px; }
 
@@ -900,6 +902,7 @@ footer {
   .lede { font-size: 16px; }
 
   .section { padding: 26px 0; }
+  .hero + .section { padding-top: 10px; }
   :root { --gap: 10px; --shell: min(1240px, calc(100% - 24px)); }
   .discipline-grid,
   .rate-cards,
@@ -1195,13 +1198,6 @@ footer {
   .book-summary { position: static; }
 }
 
-.hero-bento {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
-  gap: var(--gap);
-  align-items: stretch;
-}
-
 .hero-card,
 .service-card,
 .process-bento li,
@@ -1219,7 +1215,7 @@ footer {
   padding: 28px;
 }
 
-.hero-card h1 { max-width: 12ch; }
+.hero-card h1 { max-width: 16ch; }
 
 .hero-card .lede {
   max-width: 46ch;
@@ -1249,36 +1245,6 @@ footer {
   border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--slate);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.hero-tiles {
-  display: grid;
-  grid-template-columns: 1.35fr 0.85fr;
-  grid-template-rows: 1fr 1fr;
-  gap: var(--gap);
-  min-height: 460px;
-}
-
-.hero-tile {
-  position: relative;
-  overflow: hidden;
-  margin: 0;
-  border-radius: var(--radius);
-  background: #dfe3ea;
-}
-
-.hero-tile.is-feature { grid-row: 1 / span 2; }
-
-.hero-tile figcaption {
-  position: absolute;
-  left: 10px;
-  bottom: 10px;
-  padding: 5px 9px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--ink);
   font-size: 12px;
   font-weight: 600;
 }
@@ -1414,19 +1380,10 @@ footer {
 }
 
 @media (max-width: 900px) {
-  .hero-bento,
-  .hero-tiles,
   .process-bento,
   .closing-cta {
     grid-template-columns: 1fr;
   }
-
-  .hero-tiles {
-    grid-template-rows: 240px 140px 140px;
-    min-height: 0;
-  }
-
-  .hero-tile.is-feature { grid-row: auto; }
 
   .service-bento { grid-template-columns: 1fr 1fr; }
 
