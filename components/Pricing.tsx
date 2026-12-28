@@ -1,59 +1,58 @@
 import { Reveal } from "@/components/Reveal";
 import { realEstatePrices } from "@/lib/content";
 
+const rates = [
+  {
+    title: "Photos only",
+    detail: "Listing photographs",
+    price: `$${realEstatePrices.photosOnly}`,
+  },
+  {
+    title: "Floor Plan",
+    detail: "Up to 2,000 sq ft",
+    price: `$${realEstatePrices.floorPlanUpTo}`,
+  },
+  {
+    title: "Floor Plan",
+    detail: "Over 2,000 sq ft",
+    price: `$${realEstatePrices.floorPlanOver}`,
+  },
+  {
+    title: "Video Tour",
+    detail: "Starting at",
+    price: `$${realEstatePrices.videoTourFrom}`,
+  },
+] as const;
+
 export function Pricing() {
   return (
     <section className="section pricing" id="pricing" aria-labelledby="pricing-heading">
       <div className="shell">
         <Reveal>
           <div className="section-head">
-            <p className="eyebrow">Real estate media</p>
-            <h2 id="pricing-heading">
-              Studio rates for
-              <br />
-              the next <em>listing.</em>
-            </h2>
+            <p className="kicker">Real estate media</p>
+            <h2 id="pricing-heading">Studio rates for the next listing.</h2>
             <p>Choose the media you need. Other services are quoted on request.</p>
           </div>
         </Reveal>
-        <div className="rate-sheet">
+        <div className="rate-board">
           <article className="rate-feature">
-            <p className="eyebrow">Full Listing Package</p>
+            <p className="kicker">Full Listing Package</p>
             <p className="rate-price">${realEstatePrices.fullPackage}</p>
             <p>Includes Photos, Drone Photos, Floor Plans and Video Tour.</p>
-            <a className="button" href="#contact">
+            <a className="button button-invert" href="#contact">
               Plan a listing shoot
             </a>
           </article>
-          <ul className="rate-list" aria-label="Real estate media prices">
-            <li>
-              <div>
-                <h3>Photos only</h3>
-              </div>
-              <p>${realEstatePrices.photosOnly}</p>
-            </li>
-            <li>
-              <div>
-                <h3>Floor Plan</h3>
-                <span>Up to 2,000 sq ft</span>
-              </div>
-              <p>${realEstatePrices.floorPlanUpTo}</p>
-            </li>
-            <li>
-              <div>
-                <h3>Floor Plan</h3>
-                <span>Over 2,000 sq ft</span>
-              </div>
-              <p>${realEstatePrices.floorPlanOver}</p>
-            </li>
-            <li>
-              <div>
-                <h3>Video Tour</h3>
-                <span>Starting at</span>
-              </div>
-              <p>${realEstatePrices.videoTourFrom}</p>
-            </li>
-          </ul>
+          <div className="rate-cards">
+            {rates.map((rate) => (
+              <article key={`${rate.title}-${rate.detail}`} className="rate-card">
+                <p className="kicker">{rate.detail}</p>
+                <h3>{rate.title}</h3>
+                <p className="rate-card-price">{rate.price}</p>
+              </article>
+            ))}
+          </div>
         </div>
         <p className="rate-note">
           Web design, graphic design, photo and video, social media management,

@@ -8,12 +8,8 @@ export function Contact() {
       <div className="shell contact-grid">
         <Reveal>
           <div className="contact-copy">
-            <p className="eyebrow">Inquiry</p>
-            <h2 id="contact-heading">
-              Tell us what you
-              <br />
-              want to <em>make.</em>
-            </h2>
+            <p className="kicker">Inquiry</p>
+            <h2 id="contact-heading">Start with the project.</h2>
             <p>
               A new website, a fresh look, photos, or listing media. Share the
               project and we will reply by email.

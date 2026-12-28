@@ -10,7 +10,7 @@ type LogoProps = {
  *
  * The final logo is a brush-style black W and orange-red (#FF4422) M.
  * It is not available yet. The temporary mark uses a dark W so it
- * stays readable on the light gallery canvas. To swap it in, replace
+ * stays readable on the white canvas. To swap it in, replace
  * `public/logo.svg`. Keep a similar aspect ratio, or change the
  * rendered size in `.brandmark` in `app/globals.css`.
  *

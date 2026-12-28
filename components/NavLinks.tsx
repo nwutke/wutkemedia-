@@ -6,7 +6,7 @@ const links = [
   { href: "#services", label: "Disciplines" },
   { href: "#work", label: "Work" },
   { href: "#pricing", label: "Rates" },
-  { href: "#approach", label: "Approach" },
+  { href: "#process", label: "Process" },
 ];
 
 export function NavLinks() {

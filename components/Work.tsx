@@ -10,22 +10,18 @@ export function Work() {
         <Reveal>
           <div className="section-head section-head-split">
             <div>
-              <p className="eyebrow">Selected work</p>
-              <h2 id="work-heading">
-                Photographs from
-                <br />
-                the studio <em>archive.</em>
-              </h2>
+              <p className="kicker">Selected work</p>
+              <h2 id="work-heading">A gallery of recent photographs.</h2>
             </div>
-            <ExternalLink className="text-link" href={studio.portfolioUrl}>
+            <ExternalLink className="button" href={studio.portfolioUrl}>
               Open the ZList portfolio
             </ExternalLink>
           </div>
         </Reveal>
-        <div className="gallery">
+        <div className="bento">
           {gallery.map((item) => (
-            <figure key={item.src} className={`gallery-item gallery-${item.span}`}>
-              <div className="gallery-photo">
+            <figure key={item.src} className={`bento-item bento-${item.span}`}>
+              <div className="bento-photo">
                 <CoverImage
                   src={item.src}
                   alt={item.alt}
@@ -38,7 +34,7 @@ export function Work() {
         </div>
         <Reveal>
           <aside className="site-note">
-            <p className="eyebrow">Website example</p>
+            <p className="kicker">Website example</p>
             <h3>A live realtor website by Wutke Media.</h3>
             <p>
               Visit {studio.exampleSiteHost} to see a finished site. This note

@@ -2,7 +2,7 @@
 
 Production site for Wutke Media, a creative studio on Vancouver Island, BC. Web design, graphic design, photography, video, social media, headshots, and real estate media.
 
-The visual design is a light luxury gallery look. Real estate prices, contact details, and portfolio photography stay as specified.
+The visual design is a cool monochrome light studio look: pure white, jet black, and architectural gray. Real estate prices, contact details, and portfolio photography stay as specified.
 
 ## Scripts
 
@@ -45,4 +45,4 @@ Gallery and hero photos are from the Wutke Media ZList portfolio. Source URLs fo
 
 ## Fonts
 
-Display headlines use Instrument Serif. Body copy, navigation, labels, and pricing use Plus Jakarta Sans. Both are loaded with `next/font/google`, which downloads and self-hosts the files at build time. The earlier Inter and Syncopate files remain in `fonts/` from the original mockup. See `fonts/NOTICE.txt`.
+Headlines, navigation, body copy, and pricing use Manrope. Section numbers, kickers, and metadata use IBM Plex Mono. Both are loaded with `next/font/google`, which downloads and self-hosts the files at build time. The earlier Inter and Syncopate files remain in `fonts/` from the original mockup. See `fonts/NOTICE.txt`.

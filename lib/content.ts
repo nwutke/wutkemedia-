@@ -92,7 +92,7 @@ export const gallery = [
     src: "/images/portfolio-7.jpg",
     alt: "Kitchen interior from the Wutke Media portfolio",
     caption: "Interior photography",
-    span: "wide",
+    span: "feature",
   },
   {
     src: "/images/portfolio-8.jpg",
@@ -116,7 +116,7 @@ export const gallery = [
     src: "/images/portfolio-0.jpg",
     alt: "Exterior of a home photographed by Wutke Media",
     caption: "Street-level perspective",
-    span: "square",
+    span: "banner",
   },
 ] as const;
 

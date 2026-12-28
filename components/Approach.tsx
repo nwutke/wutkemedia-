@@ -3,19 +3,15 @@ import { approach } from "@/lib/content";
 
 export function Approach() {
   return (
-    <section className="section approach" id="approach" aria-labelledby="approach-heading">
+    <section className="section approach" id="process" aria-labelledby="process-heading">
       <div className="shell">
         <Reveal>
           <div className="section-head">
-            <p className="eyebrow">Studio approach</p>
-            <h2 id="approach-heading">
-              A clear path from
-              <br />
-              brief to <em>delivery.</em>
-            </h2>
+            <p className="kicker">Process</p>
+            <h2 id="process-heading">Discovery, production, delivery.</h2>
           </div>
         </Reveal>
-        <ol className="approach-grid">
+        <ol className="process-strip">
           {approach.map((step) => (
             <li key={step.index}>
               <Reveal>

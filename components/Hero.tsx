@@ -3,20 +3,18 @@ import { CoverImage } from "@/components/CoverImage";
 export function Hero() {
   return (
     <section className="hero" id="home" aria-labelledby="home-heading">
-      <div className="shell hero-grid">
-        <div className="hero-copy">
-          <p className="eyebrow">Port Alberni · Vancouver Island</p>
-          <h1 id="home-heading">
-            A creative studio
-            <br />
-            for work that should
-            <br />
-            be <em>seen.</em>
-          </h1>
+      <div className="shell">
+        <p className="kicker">Port Alberni · Vancouver Island</p>
+        <h1 id="home-heading">
+          Creative work,
+          <br />
+          precisely made.
+        </h1>
+        <div className="hero-bar">
           <p className="lede">
             Web design, graphic design, photo and video, and real estate media.
-            Wutke Media makes considered creative work for businesses, brands,
-            and people across Vancouver Island.
+            Wutke Media is a creative studio for businesses, brands, and people
+            across Vancouver Island.
           </p>
           <div className="hero-actions">
             <a className="button" href="#contact">
@@ -27,17 +25,27 @@ export function Hero() {
             </a>
           </div>
         </div>
-        <figure className="hero-frame">
-          <div className="hero-photo">
+      </div>
+      <div className="shell">
+        <figure className="hero-strip">
+          <div className="hero-strip-main">
             <CoverImage
               src="/images/portfolio-7.jpg"
               alt="Kitchen interior from the Wutke Media portfolio"
-              sizes="(max-width: 900px) 100vw, 46vw"
+              sizes="(max-width: 800px) 100vw, 68vw"
+              priority
+            />
+          </div>
+          <div className="hero-strip-side">
+            <CoverImage
+              src="/images/portfolio-8.jpg"
+              alt="Living room and fireplace from the Wutke Media portfolio"
+              sizes="(max-width: 800px) 100vw, 32vw"
               priority
             />
           </div>
           <figcaption>
-            <span>Selected photograph</span>
+            <span>Selected photographs</span>
             <span>Wutke Media</span>
           </figcaption>
         </figure>

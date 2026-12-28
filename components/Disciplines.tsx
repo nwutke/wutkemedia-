@@ -7,12 +7,8 @@ export function Disciplines() {
       <div className="shell">
         <Reveal>
           <div className="section-head">
-            <p className="eyebrow">Disciplines</p>
-            <h2 id="services-heading">
-              Four ways the studio
-              <br />
-              helps a brand <em>arrive.</em>
-            </h2>
+            <p className="kicker">Disciplines</p>
+            <h2 id="services-heading">Four practices. One studio.</h2>
             <p>
               Web design, graphic and brand design, photo and video, and real
               estate media. Other services are quoted directly.
