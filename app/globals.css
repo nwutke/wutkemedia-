@@ -420,12 +420,14 @@ h3 {
 }
 
 .rate-card-price {
-  margin: auto 0 0;
+  margin: auto 0 16px;
   font-size: 40px;
   font-weight: 700;
   letter-spacing: -0.05em;
   line-height: 1;
 }
+
+.rate-card .button { width: fit-content; }
 
 .rate-note {
   max-width: 62ch;
@@ -717,8 +719,8 @@ footer {
     --shell: min(1240px, calc(100% - 32px));
   }
 
-  .desk-link,
-  .nav-cta { display: none; }
+  .desk-link { display: none; }
+  .nav-cta { min-height: 40px; padding: 0 12px; }
 
   .nav-menu {
     display: block;
@@ -779,6 +781,183 @@ footer {
   form { grid-template-columns: 1fr; padding: 22px; }
   .footer { flex-wrap: wrap; }
   .footer p { width: 100%; }
+}
+
+.book-page { padding: 56px 0 88px; }
+
+.book-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.7fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.book-form,
+.admin-signin,
+.admin-card,
+.book-summary,
+.book-confirm {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  padding: 28px;
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+
+.book-form h1,
+.book-confirm h1,
+.admin-signin h1,
+.admin-head h1 {
+  font-size: clamp(36px, 5vw, 64px);
+}
+
+.book-lede,
+.book-note { margin: 0; color: var(--slate); }
+
+.book-form fieldset,
+.admin-card {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.book-form fieldset {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.book-form legend,
+.admin-card h2 {
+  padding: 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.choice-grid,
+.book-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.choice,
+.pill,
+.day {
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.choice {
+  display: grid;
+  gap: 4px;
+  padding: 16px;
+  text-align: left;
+}
+
+.choice input { position: absolute; opacity: 0; pointer-events: none; }
+.choice-name { font-weight: 600; }
+.choice-detail { color: var(--slate); font-size: 14px; }
+.choice-price { font-weight: 700; letter-spacing: -0.03em; }
+.choice.is-on,
+.pill.is-on,
+.day.is-on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+}
+
+.pill-row,
+.slot-row,
+.admin-inline,
+.admin-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.pill,
+.day {
+  min-height: 42px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.day {
+  display: grid;
+  justify-items: center;
+  min-width: 52px;
+}
+
+.day:disabled,
+.pill:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.day-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.month-block { display: grid; gap: 10px; margin-top: 12px; }
+
+.book-summary { position: sticky; top: calc(var(--header) + 16px); background: var(--mist); }
+.book-summary h2 { font-size: 28px; }
+
+.price-summary { display: grid; gap: 10px; margin: 0; }
+.price-summary div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.price-summary dt { color: var(--slate); }
+.price-summary dd { margin: 0; font-weight: 700; }
+.price-total { border-bottom: 0; font-size: 22px; }
+
+.admin-stack { display: grid; gap: 18px; }
+.admin-head { justify-content: space-between; }
+.admin-day {
+  display: grid;
+  gap: 10px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.admin-toggle { display: flex; gap: 10px; align-items: center; color: var(--ink); font-family: var(--sans); font-size: 16px; letter-spacing: 0; text-transform: none; }
+.admin-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.admin-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.admin-list p { margin: 4px 0 0; color: var(--slate); }
+.feed-url {
+  display: block;
+  overflow-wrap: anywhere;
+  padding: 12px;
+  background: var(--mist);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.book-form .button,
+.admin-signin .button,
+.book-confirm .button { width: fit-content; }
+
+@media (max-width: 900px) {
+  .book-layout,
+  .choice-grid,
+  .book-fields { grid-template-columns: 1fr; }
+  .book-summary { position: static; }
 }
 
 @media (prefers-reduced-motion: reduce) {

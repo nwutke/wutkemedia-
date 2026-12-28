@@ -1,12 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
 
 const links = [
-  { href: "#services", label: "Disciplines" },
-  { href: "#work", label: "Work" },
-  { href: "#pricing", label: "Rates" },
-  { href: "#process", label: "Process" },
+  { href: "/#services", label: "Disciplines" },
+  { href: "/#work", label: "Work" },
+  { href: "/#pricing", label: "Rates" },
+  { href: "/#process", label: "Process" },
 ];
 
 export function NavLinks() {
@@ -19,26 +20,29 @@ export function NavLinks() {
   return (
     <div className="nav-links">
       {links.map((link) => (
-        <a key={link.href} className="desk-link" href={link.href}>
+        <Link key={link.href} className="desk-link" href={link.href}>
           {link.label}
-        </a>
+        </Link>
       ))}
       <details ref={menuRef} className="nav-menu">
         <summary>Menu</summary>
         <div>
           {links.map((link) => (
-            <a key={link.href} href={link.href} onClick={closeMenu}>
+            <Link key={link.href} href={link.href} onClick={closeMenu}>
               {link.label}
-            </a>
+            </Link>
           ))}
-          <a className="button" href="#contact" onClick={closeMenu}>
+          <Link href="/#contact" onClick={closeMenu}>
             Inquire
-          </a>
+          </Link>
+          <Link className="button" href="/book" onClick={closeMenu}>
+            Book Now
+          </Link>
         </div>
       </details>
-      <a className="button nav-cta" href="#contact">
-        Inquire
-      </a>
+      <Link className="button nav-cta" href="/book">
+        Book Now
+      </Link>
     </div>
   );
 }

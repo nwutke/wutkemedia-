@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CoverImage } from "@/components/CoverImage";
 
 export function Hero() {
@@ -17,9 +18,9 @@ export function Hero() {
             across Vancouver Island.
           </p>
           <div className="hero-actions">
-            <a className="button" href="#contact">
-              Start a project
-            </a>
+            <Link className="button" href="/book">
+              Book Now
+            </Link>
             <a className="text-link" href="#work">
               View selected work
             </a>

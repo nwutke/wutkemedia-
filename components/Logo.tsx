@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 type LogoProps = {
   /** Preload the mark in the header. The footer copy can stay lazy. */
@@ -35,8 +36,8 @@ export function Logo({ priority = false }: LogoProps) {
 
 export function BrandLink({ priority = false }: LogoProps) {
   return (
-    <a className="brand" href="#home" aria-label="Wutke Media home">
+    <Link className="brand" href="/" aria-label="Wutke Media home">
       <Logo priority={priority} />
-    </a>
+    </Link>
   );
 }
