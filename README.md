@@ -31,10 +31,11 @@ Copy `.env.example` to `.env.local` for local development. Do not commit secrets
 | `ADMIN_EMAIL` | No | Admin sign-in email. Defaults to the studio inbox when unset. |
 | `BOOKING_FROM_EMAIL` | No | Sender for booking emails. Defaults to `Wutke Media <onboarding@resend.dev>`. |
 | `BOOKING_NOTIFICATION_EMAIL` | No | Inbox that receives new-booking notices. Defaults to `ADMIN_EMAIL`, then the studio inbox. |
+| `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` | No | Enables Google Places suggestions on the booking address field. If unset, the field stays a plain text input. |
 
 Booking uses the anon key only. Do not set a service role key. The schema, RLS policies, and RPCs are in `supabase/booking-schema.sql`. If the Supabase variables are missing, `GET /api/availability` falls back to Monday–Friday at 5:30 PM and booking writes stay unavailable.
 
-`/book` is the public scheduler. `/admin` is the studio backend for availability, blocked dates, bookings, and the OneCalendar WebCal feed. After a booking is saved, the site emails the client and the studio when `RESEND_API_KEY` is set. If that key is missing, the booking still saves and the server logs a warning.
+`/book` is the public scheduler. When `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` is set, the property address field offers Canadian address suggestions and fills the city from the selected place. `/admin` is the studio backend for availability, blocked dates, bookings, and the OneCalendar WebCal feed. After a booking is saved, the site emails the client and the studio when `RESEND_API_KEY` is set. If that key is missing, the booking still saves and the server logs a warning.
 
 If `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, or `CONTACT_FROM_EMAIL` is missing or invalid, `POST /api/contact` does not send mail. It returns a message asking the visitor to email or call, and the server logs which variables are missing. Nothing in the repository contains an API key.
 

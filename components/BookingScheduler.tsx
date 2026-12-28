@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   BOOKING_CITIES,
@@ -13,6 +13,7 @@ import {
   type AvailabilityResponse,
   type BookingPackageId,
 } from "@/lib/booking";
+import { loadGooglePlaces, readPlaceAddress } from "@/lib/google-places";
 
 const weekdayLabels = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -42,6 +43,7 @@ export function BookingScheduler() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
+  const addressRef = useRef<HTMLInputElement>(null);
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState("");
@@ -107,6 +109,49 @@ export function BookingScheduler() {
     }
     return [...groups.entries()];
   }, [availability]);
+
+  useEffect(() => {
+    const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY?.trim();
+    const input = addressRef.current;
+    if (!apiKey || !input) return;
+
+    let cancelled = false;
+    loadGooglePlaces(apiKey)
+      .then((maps) => {
+        if (cancelled) return;
+        const center = new maps.LatLng(49.2339, -124.8055);
+        const bounds = new maps.Circle({ center, radius: 180000 }).getBounds();
+        const autocomplete = new maps.places.Autocomplete(input, {
+          bounds,
+          componentRestrictions: { country: "ca" },
+          fields: ["address_components", "formatted_address"],
+          types: ["address"],
+        });
+        autocomplete.addListener("place_changed", () => {
+          const place = readPlaceAddress(autocomplete.getPlace());
+          if (place.address) setAddress(place.address);
+          if (!place.city) return;
+          const preset = BOOKING_CITIES.find(
+            (item) =>
+              item !== "Other" && item.toLowerCase() === place.city.toLowerCase(),
+          );
+          if (preset) {
+            setCity(preset);
+            setOtherCity("");
+          } else {
+            setCity("Other");
+            setOtherCity(place.city);
+          }
+        });
+      })
+      .catch(() => {
+        // Keep the plain address field if Places cannot load.
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -344,7 +389,13 @@ export function BookingScheduler() {
             </label>
             <label className="field">
               Property address
-              <input value={address} onChange={(event) => setAddress(event.target.value)} required />
+              <input
+                ref={addressRef}
+                value={address}
+                onChange={(event) => setAddress(event.target.value)}
+                autoComplete="street-address"
+                required
+              />
             </label>
             <label className="field full">
               Notes <span className="optional">optional</span>

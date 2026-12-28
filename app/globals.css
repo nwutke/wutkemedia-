@@ -780,6 +780,41 @@ footer {
   .footer p { width: 100%; }
 }
 
+.pac-container {
+  margin-top: 4px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--white);
+  box-shadow: none;
+  font-family: var(--sans);
+  z-index: 40;
+}
+
+.pac-item {
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.pac-item:hover,
+.pac-item-selected {
+  background: var(--mist);
+}
+
+.pac-icon { display: none; }
+
+.pac-item-query {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pac-matched { font-weight: 700; }
+
 .book-page { padding: 56px 0 88px; }
 
 .book-layout {
