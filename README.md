@@ -43,11 +43,12 @@ The form checks name, email, an optional phone number, a project-type dropdown, 
 
 ## Logo
 
-The real brush logo (black W, orange-red `#FF4422` M) is not available yet. The temporary WM mark is isolated so it can be replaced in one place:
+The header and footer use the studio WM mark:
 
-- `public/logo.svg` — the mark used in the header and footer
-- `components/Logo.tsx` — the only component that renders it
-- `app/icon.svg`, `app/favicon.ico`, and `app/apple-icon.png` — favicons. Update these when the final mark arrives.
+- `public/wm-logo.png` — black W and orange M, for light backgrounds
+- `public/wm-logo-dark.png` — white W and orange M, for dark or photo backgrounds
+- `components/Logo.tsx` — the only component that renders the mark
+- `app/icon.png`, `app/favicon.ico`, and `app/apple-icon.png` — favicons
 
 ## Photography
 

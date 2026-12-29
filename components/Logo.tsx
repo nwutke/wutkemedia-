@@ -6,28 +6,17 @@ type LogoProps = {
   priority?: boolean;
 };
 
-/**
- * Temporary Wutke Media lockup.
- *
- * The final logo is a brush-style black W and orange-red (#FF4422) M.
- * It is not available yet. The temporary mark uses a dark W so it
- * stays readable on the white canvas. To swap it in, replace
- * `public/logo.svg`. Keep a similar aspect ratio, or change the
- * rendered size in `.brandmark` in `app/globals.css`.
- *
- * Also update the favicon when the final mark arrives:
- * `app/icon.svg`, `app/favicon.ico`, and `app/apple-icon.png`.
- */
 export function Logo({ priority = false }: LogoProps) {
   return (
     <>
       <Image
         className="brandmark"
-        src="/logo.svg"
+        src="/wm-logo.png"
         alt=""
-        width={56}
-        height={26}
+        width={1037}
+        height={429}
         priority={priority}
+        unoptimized
       />
       <span>WUTKE MEDIA</span>
     </>
