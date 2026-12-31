@@ -1446,7 +1446,15 @@ footer {
   .service-card h3 { font-size: 18px; }
   .service-feature { padding: 18px; }
   .service-feature h3 { font-size: 22px; }
-  .service-feature .service-list { grid-template-columns: 1fr; }
+  .service-feature .service-list {
+    grid-template-columns: 1fr;
+    padding-left: 14px;
+  }
+  .service-feature .service-list li {
+    margin: 0;
+    padding: 2px 0;
+    text-indent: 0;
+  }
   .closing-cta { padding: 20px; }
 }
 
