@@ -75,9 +75,7 @@ export function Header() {
             unoptimized
           />
         </Link>
-        <Link className="button nav-cta" href="/book">
-          Book Now
-        </Link>
+        <span className="nav-spacer" aria-hidden="true" />
       </nav>
       <div
         className={`menu-backdrop${open ? " is-open" : ""}`}

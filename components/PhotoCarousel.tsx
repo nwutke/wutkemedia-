@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useId, useRef, useState, type PointerEvent } from "react";
 import { CoverImage } from "@/components/CoverImage";
 
@@ -7,6 +8,8 @@ export type CarouselPhoto = {
   src: string;
   alt: string;
   caption: string;
+  width: number;
+  height: number;
 };
 
 type PhotoCarouselProps = {
@@ -43,6 +46,15 @@ export function PhotoCarousel({
   }
 
   const photo = photos[index];
+  const total = photos.length;
+
+  function isNear(itemIndex: number) {
+    const distance = Math.min(
+      Math.abs(itemIndex - index),
+      total - Math.abs(itemIndex - index),
+    );
+    return distance <= 1;
+  }
 
   return (
     <div
@@ -68,12 +80,17 @@ export function PhotoCarousel({
             className={itemIndex === index ? "photo-carousel-slide is-active" : "photo-carousel-slide"}
             aria-hidden={itemIndex !== index}
           >
-            <CoverImage
-              src={item.src}
-              alt={itemIndex === index ? item.alt : ""}
-              sizes={sizes}
-              priority={itemIndex === 0}
-            />
+            {isNear(itemIndex) ? (
+              <Image
+                src={item.src}
+                alt={itemIndex === index ? item.alt : ""}
+                width={item.width}
+                height={item.height}
+                sizes={sizes}
+                priority={itemIndex === 0 && index === 0}
+                loading={itemIndex === 0 && index === 0 ? undefined : "lazy"}
+              />
+            ) : null}
           </figure>
         ))}
         <button
