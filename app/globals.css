@@ -1640,3 +1640,19 @@ footer {
   /* v6: mobile hero headline 20% larger than v5 (0.6 x 1.2 = 0.72 of the original) */
   .hero-photo .hero-photo-head h1 { font-size: calc(0.72 * clamp(36px, 11vw, 48px)); line-height: 0.96; max-width: 12ch; }
 }
+
+@media (min-width: 721px) {
+  /* Desktop only: stronger left fade so hero copy reads; house and right side stay bright. */
+  .hero-photo-scrim {
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.36) 28%, rgba(0, 0, 0, 0.12) 44%, rgba(0, 0, 0, 0) 55%),
+      linear-gradient(0deg, rgba(8, 10, 14, 0.40) 0%, rgba(8, 10, 14, 0.18) 26%, rgba(8, 10, 14, 0) 50%);
+  }
+  .hero-photo .eyebrow-pill,
+  .hero-photo .chip-row li {
+    background: rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .hero-photo .lede { color: #ffffff; }
+}
