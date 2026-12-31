@@ -80,15 +80,98 @@ header,
   backdrop-filter: blur(14px);
 }
 
+.site-header.is-menu-open { z-index: 50; }
+
 .nav {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+  gap: 12px;
   height: 100%;
   width: var(--shell);
   margin: 0 auto;
 }
+
+.menu-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  justify-self: start;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  margin-inline: auto;
+  border-radius: 999px;
+  background: var(--ink);
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.menu-toggle.is-open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.menu-toggle.is-open span:nth-child(2) { opacity: 0; }
+.menu-toggle.is-open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+.site-header .brand { justify-self: center; }
+
+.site-header .brandmark { height: 32px; }
+
+.site-header .nav-cta { justify-self: end; }
+
+.menu-backdrop {
+  position: fixed;
+  inset: var(--header) 0 0;
+  z-index: 40;
+  background: rgba(17, 19, 24, 0.18);
+}
+
+.menu-panel {
+  position: fixed;
+  top: calc(var(--header) + 10px);
+  left: 12px;
+  z-index: 45;
+  display: grid;
+  gap: 4px;
+  width: min(280px, calc(100vw - 24px));
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: 0 16px 40px rgba(17, 19, 24, 0.12);
+  font-family: var(--sans);
+}
+
+.menu-panel a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.menu-panel a:hover { background: var(--mist); }
+
+.menu-panel .button {
+  justify-content: center;
+  margin-top: 6px;
+  color: var(--white);
+}
+
+.menu-panel .button:hover { background: #1c1e22; }
+
+.menu-backdrop[hidden],
+.menu-panel[hidden] { display: none; }
 
 .brand {
   display: flex;
@@ -918,6 +1001,7 @@ footer {
 
   .desk-link { display: none; }
   .nav-cta { min-height: 40px; padding: 0 12px; }
+  .site-header .brandmark { height: 32px; }
 
   h1 { font-size: clamp(44px, 13vw, 58px); }
   h2 { font-size: clamp(30px, 9vw, 40px); }
@@ -1457,7 +1541,13 @@ footer {
   .closing-cta { padding: 20px; }
 }
 
+@media (min-width: 721px) {
+  .site-header .brandmark { height: 34px; }
+  .menu-panel { left: max(24px, calc((100vw - min(1240px, 100vw - 48px)) / 2)); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .menu-toggle span { transition: none; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; }
   .bento-photo img,

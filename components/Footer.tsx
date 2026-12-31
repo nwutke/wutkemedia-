@@ -8,7 +8,7 @@ export function Footer() {
     <footer>
       <div className="shell footer">
         <BrandLink />
-        <p>Port Alberni · Parksville · Qualicum Beach</p>
+        <p>Vancouver Island</p>
         <div className="footer-links">
           <Link href="/rates">Rates</Link>
           <Link href="/book">Book Now</Link>

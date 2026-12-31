@@ -12,12 +12,7 @@ export function JsonLd() {
     image: `${siteUrl}/images/wood-kitchen.jpg`,
     telephone: "+1-780-690-8201",
     email: studio.email,
-    areaServed: [
-      { "@type": "City", name: "Port Alberni" },
-      { "@type": "City", name: "Parksville" },
-      { "@type": "City", name: "Qualicum Beach" },
-      { "@type": "AdministrativeArea", name: "Vancouver Island" },
-    ],
+    areaServed: { "@type": "AdministrativeArea", name: "Vancouver Island" },
     address: {
       "@type": "PostalAddress",
       addressRegion: "BC",

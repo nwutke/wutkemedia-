@@ -13,7 +13,7 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const title = "Real estate photography in Port Alberni & Vancouver Island · Wutke Media";
+const title = "Real estate photography on Vancouver Island · Wutke Media";
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {

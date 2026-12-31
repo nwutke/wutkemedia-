@@ -4,8 +4,8 @@ export const studio = {
   phoneHref: "tel:+17806908201",
   email: "nicholaswutke@gmail.com",
   emailHref: "mailto:nicholaswutke@gmail.com",
-  location: "Port Alberni · Vancouver Island",
-  serviceArea: "Port Alberni, Parksville, Qualicum Beach, and Vancouver Island",
+  location: "Vancouver Island",
+  serviceArea: "Vancouver Island",
   portfolioUrl: "https://zlist.ca/nicholaswutke/portfolio",
   exampleSiteUrl: "https://www.manbirnarang.ca",
   exampleSiteHost: "manbirnarang.ca",
@@ -13,7 +13,7 @@ export const studio = {
 } as const;
 
 export const description =
-  "Real estate photography and listing media in Port Alberni and across Vancouver Island: listing photos, drone, floor plans, and video tours. Web design and branding for local businesses.";
+  "Real estate photography and listing media on Vancouver Island: listing photos, drone, floor plans, and video tours. Web design and branding for local businesses.";
 
 export const realEstatePrices = {
   fullPackage: 600,
