@@ -261,6 +261,10 @@ h2 {
   line-height: 1.02;
 }
 
+#services-heading {
+  font-size: clamp(35.84px, 4.928vw, 62.72px);
+}
+
 h3 {
   font-size: clamp(22px, 2vw, 28px);
   line-height: 1.15;
@@ -917,6 +921,7 @@ footer {
 
   h1 { font-size: clamp(44px, 13vw, 58px); }
   h2 { font-size: clamp(30px, 9vw, 40px); }
+  #services-heading { font-size: clamp(33.6px, 10.08vw, 44.8px); }
   .lede { font-size: 16px; }
 
   .section { padding: 26px 0; }

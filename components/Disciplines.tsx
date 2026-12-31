@@ -26,7 +26,11 @@ export function Disciplines() {
         <Reveal>
           <div className="section-head">
             <p className="section-eyebrow">Services</p>
-            <h2 id="services-heading">Real estate media, done right.</h2>
+            <h2 id="services-heading">
+              Real estate media,{" "}
+              <br />
+              done right.
+            </h2>
           </div>
         </Reveal>
         <Reveal>
