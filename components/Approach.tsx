@@ -42,12 +42,12 @@ export function Approach() {
         </ol>
         <div className="closing-cta">
           <div>
-            <h2>Ready for your next listing or brand upgrade?</h2>
-            <p>Book a real estate shoot, or start with a free consultation.</p>
+            <h2>Ready to book your next listing shoot?</h2>
+            <p>Book a listing shoot for photos, drone, floor plans, or a video tour.</p>
           </div>
           <div className="closing-actions">
             <Link className="button button-accent" href="/book">
-              Book Now
+              Book a Shoot
             </Link>
             <a className="button button-dark-outline" href="#contact">
               Book free consultation

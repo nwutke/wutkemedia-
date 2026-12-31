@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-const chips = ["Web Design", "Branding", "Photo & Video", "Real Estate Media"];
+const chips = ["Listing Photos", "Drone", "Video Tours", "Floor Plans"];
 
 export function Hero() {
   return (
@@ -21,21 +21,22 @@ export function Hero() {
             <div className="hero-photo-scrim" />
           </div>
           <div className="hero-photo-head">
-            <p className="eyebrow-pill">• Port Alberni · Vancouver Island</p>
+            <p className="eyebrow-pill">Real Estate Media · Vancouver Island</p>
             <h1 id="home-heading">Visuals that make people stop.</h1>
           </div>
           <div className="hero-photo-rest">
             <p className="lede">
-              Web design, branding, photo, video, and real estate media — crafted
-              in Port Alberni for businesses and realtors across Vancouver Island.
+              Listing photos, drone, video tours and floor plans for realtors
+              across Vancouver Island. Plus web design and branding for local
+              businesses.
             </p>
             <div className="hero-actions">
               <Link className="button" href="/book">
-                Book Now
+                Book a Shoot
               </Link>
-              <a className="button button-outline" href="#work">
-                View Portfolio →
-              </a>
+              <Link className="button button-outline" href="/rates">
+                View Rates
+              </Link>
             </div>
             <ul className="chip-row">
               {chips.map((chip) => (

@@ -13,7 +13,7 @@ export const studio = {
 } as const;
 
 export const description =
-  "Wutke Media is a creative studio on Vancouver Island, BC. Web design, graphic design, photography, video, social media, headshots, and real estate media.";
+  "Real estate photography and listing media in Port Alberni and across Vancouver Island: listing photos, drone, floor plans, and video tours. Web design and branding for local businesses.";
 
 export const realEstatePrices = {
   fullPackage: 600,

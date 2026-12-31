@@ -1,9 +1,9 @@
 import Link from "next/link";
 
 const links = [
-  { href: "/#services", label: "Services" },
-  { href: "/#work", label: "Work" },
   { href: "/rates", label: "Rates" },
+  { href: "/#work", label: "Work" },
+  { href: "/#services", label: "Services" },
 ];
 
 export function NavLinks() {
