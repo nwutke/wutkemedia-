@@ -1330,6 +1330,8 @@ footer {
   align-items: center;
 }
 
+.service-actions .text-link { margin-top: 0; }
+
 .tag-row span {
   padding: 4px 8px;
   border-radius: 999px;
@@ -1446,15 +1448,7 @@ footer {
   .service-card h3 { font-size: 18px; }
   .service-feature { padding: 18px; }
   .service-feature h3 { font-size: 22px; }
-  .service-feature .service-list {
-    grid-template-columns: 1fr;
-    padding-left: 14px;
-  }
-  .service-feature .service-list li {
-    margin: 0;
-    padding: 2px 0;
-    text-indent: 0;
-  }
+  .service-feature .service-list { grid-template-columns: 1fr; }
   .closing-cta { padding: 20px; }
 }
 
