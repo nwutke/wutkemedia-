@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function BookPage() {
   return (
-    <>
+    <div>
       <Header />
       <main id="main" className="book-page">
         <div className="shell">
@@ -22,6 +22,6 @@ export default function BookPage() {
         </div>
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

@@ -8,7 +8,7 @@ import { Work } from "@/components/Work";
 
 export default function HomePage() {
   return (
-    <>
+    <div>
       <Header />
       <main id="main">
         <Hero />
@@ -18,6 +18,6 @@ export default function HomePage() {
         <Contact />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

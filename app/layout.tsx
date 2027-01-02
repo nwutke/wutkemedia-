@@ -59,7 +59,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-CA" className={jakarta.variable}>
+    <html lang="en-CA" className={jakarta.variable} data-scroll-behavior="smooth">
       <body>
         <script
           dangerouslySetInnerHTML={{

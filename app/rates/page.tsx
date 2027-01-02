@@ -12,12 +12,12 @@ export const metadata: Metadata = {
 
 export default function RatesPage() {
   return (
-    <>
+    <div>
       <Header />
       <main id="main" className="rates-page">
         <Pricing />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function AdminPage() {
   return (
-    <>
+    <div>
       <Header />
       <main id="main" className="book-page">
         <div className="shell">
@@ -18,6 +18,6 @@ export default function AdminPage() {
         </div>
       </main>
       <Footer />
-    </>
+    </div>
   );
 }
